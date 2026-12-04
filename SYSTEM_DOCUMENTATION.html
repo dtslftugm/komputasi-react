@@ -1,0 +1,1196 @@
+<title>Dokumentasi Sistem Komputasi DTSL</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+
+<style>
+:root {
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --surface-2: #eef1f4;
+  --ink: #191d27;
+  --ink-soft: #33404f;
+  --muted: #59636f;
+  --border: #e0e4e9;
+  --border-strong: #cbd2da;
+  --accent: #1d6f8b;
+  --accent-ink: #12495c;
+  --accent-soft: #e6f0f3;
+  --sev-crit: #c62f28;
+  --sev-high: #b0701a;
+  --sev-min: #8f7412;
+  --sev-crit-bg: #fbecea;
+  --sev-high-bg: #f8f0e2;
+  --sev-min-bg: #f6f2e0;
+  --shadow: 0 1px 2px rgba(17,24,39,.05), 0 8px 24px -12px rgba(17,24,39,.12);
+  --maxprose: 72ch;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #10131a;
+    --surface: #181c24;
+    --surface-2: #20252f;
+    --ink: #e5e9f0;
+    --ink-soft: #c3cad4;
+    --muted: #96a0ae;
+    --border: #2a303b;
+    --border-strong: #3a4350;
+    --accent: #64b7d2;
+    --accent-ink: #a9dcec;
+    --accent-soft: #16303a;
+    --sev-crit: #f0736b;
+    --sev-high: #e0a24e;
+    --sev-min: #d3b352;
+    --sev-crit-bg: #2c1a19;
+    --sev-high-bg: #2a2318;
+    --sev-min-bg: #282316;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px -12px rgba(0,0,0,.5);
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #10131a;
+  --surface: #181c24;
+  --surface-2: #20252f;
+  --ink: #e5e9f0;
+  --ink-soft: #c3cad4;
+  --muted: #96a0ae;
+  --border: #2a303b;
+  --border-strong: #3a4350;
+  --accent: #64b7d2;
+  --accent-ink: #a9dcec;
+  --accent-soft: #16303a;
+  --sev-crit: #f0736b;
+  --sev-high: #e0a24e;
+  --sev-min: #d3b352;
+  --sev-crit-bg: #2c1a19;
+  --sev-high-bg: #2a2318;
+  --sev-min-bg: #282316;
+  --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px -12px rgba(0,0,0,.5);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 1.02rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+code, kbd, samp, pre, .mono { font-family: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; }
+
+/* ---------- Topbar ---------- */
+.topbar {
+  position: sticky; top: 0; z-index: 40;
+  display: flex; align-items: center; gap: .9rem;
+  padding: .7rem clamp(1rem, 3vw, 2rem);
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+}
+.topbar .brand { font-weight: 600; letter-spacing: -.01em; font-size: .98rem; }
+.topbar .brand span { color: var(--muted); font-weight: 400; }
+.topbar .spacer { flex: 1; }
+.topbar a.jump {
+  font-family: "IBM Plex Mono", monospace; font-size: .78rem;
+  color: var(--accent-ink); text-decoration: none;
+  border: 1px solid var(--border-strong); border-radius: 999px;
+  padding: .28rem .7rem; background: var(--surface);
+}
+.topbar a.jump:hover { border-color: var(--accent); }
+.theme-toggle {
+  display: inline-grid; place-items: center;
+  width: 2.1rem; height: 2.1rem;
+  border: 1px solid var(--border-strong); border-radius: 8px;
+  background: var(--surface); color: var(--ink-soft); cursor: pointer;
+}
+.theme-toggle:hover { border-color: var(--accent); color: var(--accent-ink); }
+.theme-toggle svg { width: 1.05rem; height: 1.05rem; }
+
+/* ---------- Shell ---------- */
+.shell {
+  display: grid;
+  grid-template-columns: minmax(15rem, 17rem) minmax(0, 1fr);
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  max-width: 82rem;
+  margin: 0 auto;
+  padding: 0 clamp(1rem, 3vw, 2rem) 6rem;
+}
+
+/* ---------- Sidebar nav ---------- */
+.sidenav {
+  align-self: start;
+  position: sticky; top: 4.2rem;
+  max-height: calc(100vh - 5rem);
+  overflow-y: auto;
+  padding: 1.6rem 0;
+  font-size: .875rem;
+}
+.sidenav h2 {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: .68rem; letter-spacing: .16em; text-transform: uppercase;
+  color: var(--muted); margin: 1.4rem 0 .5rem; font-weight: 500;
+}
+.sidenav h2:first-child { margin-top: 0; }
+.sidenav ol { list-style: none; margin: 0; padding: 0; }
+.sidenav li { margin: 0; }
+.sidenav a {
+  display: flex; gap: .6rem;
+  padding: .3rem .6rem .3rem .55rem;
+  color: var(--muted); text-decoration: none;
+  border-left: 2px solid transparent;
+  border-radius: 0 5px 5px 0;
+}
+.sidenav a .n { font-family: "IBM Plex Mono", monospace; font-size: .78rem; color: color-mix(in srgb, var(--muted) 75%, transparent); min-width: 1.9rem; }
+.sidenav a:hover { color: var(--ink); background: var(--surface-2); }
+.sidenav a.active { color: var(--accent-ink); border-left-color: var(--accent); background: var(--accent-soft); font-weight: 500; }
+.sidenav a.active .n { color: var(--accent); }
+.sidenav .sub a { padding-left: 1.7rem; font-size: .83rem; }
+.sidenav .sub a .n { min-width: 2.4rem; }
+
+/* ---------- Content ---------- */
+main { min-width: 0; padding-top: 2.6rem; }
+main > section { scroll-margin-top: 5rem; }
+main > section + section { margin-top: 4rem; padding-top: 3.2rem; border-top: 1px solid var(--border); }
+
+.eyebrow {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: .72rem; letter-spacing: .18em; text-transform: uppercase;
+  color: var(--accent); font-weight: 500; margin: 0 0 .5rem;
+}
+h1 {
+  font-size: clamp(1.9rem, 4vw, 2.6rem); line-height: 1.12;
+  letter-spacing: -.022em; font-weight: 700; margin: 0 0 .8rem;
+  text-wrap: balance;
+}
+h2 {
+  font-size: clamp(1.4rem, 2.6vw, 1.85rem); line-height: 1.2;
+  letter-spacing: -.015em; font-weight: 600; margin: 0 0 1rem;
+  text-wrap: balance;
+  display: flex; align-items: baseline; gap: .7rem;
+}
+h2 .secno { font-family: "IBM Plex Mono", monospace; font-size: .95rem; color: var(--accent); font-weight: 500; }
+h3 {
+  font-size: 1.16rem; line-height: 1.3; font-weight: 600;
+  letter-spacing: -.01em; margin: 2.2rem 0 .7rem; color: var(--ink);
+}
+h4 { font-size: 1rem; font-weight: 600; margin: 1.6rem 0 .5rem; color: var(--ink-soft); }
+p, li { max-width: var(--maxprose); }
+main p { margin: 0 0 1rem; color: var(--ink-soft); }
+main ul, main ol.body-list { margin: 0 0 1.1rem; padding-left: 1.3rem; color: var(--ink-soft); }
+main li { margin: .3rem 0; }
+main li::marker { color: var(--muted); }
+a.link { color: var(--accent-ink); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent); text-underline-offset: 2px; }
+a.link:hover { text-decoration-color: var(--accent); }
+strong { color: var(--ink); font-weight: 600; }
+hr { border: 0; border-top: 1px solid var(--border); margin: 2rem 0; }
+
+.lede { font-size: 1.12rem; color: var(--ink-soft); max-width: var(--maxprose); }
+
+/* meta strip */
+.meta {
+  display: flex; flex-wrap: wrap; gap: .5rem .5rem;
+  margin: 1.4rem 0 1.8rem;
+}
+.meta span {
+  font-family: "IBM Plex Mono", monospace; font-size: .76rem;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 6px; padding: .28rem .6rem; color: var(--muted);
+}
+.meta span b { color: var(--ink-soft); font-weight: 600; }
+
+/* inline code */
+:not(pre) > code {
+  font-size: .86em;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: .08em .38em;
+  color: var(--accent-ink);
+  white-space: normal;
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+/* code blocks / ascii */
+.scroll { overflow-x: auto; margin: 0 0 1.4rem; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); box-shadow: var(--shadow); }
+pre {
+  margin: 0; padding: 1rem 1.15rem;
+  font-size: .82rem; line-height: 1.6;
+  color: var(--ink-soft);
+  background: var(--surface);
+  overflow-x: auto;
+}
+pre.ascii { color: var(--muted); font-size: .74rem; line-height: 1.5; white-space: pre; }
+.scroll > pre { border: 0; box-shadow: none; }
+
+/* tables */
+.scroll table { border-collapse: collapse; width: 100%; font-size: .86rem; background: var(--surface); }
+th, td { text-align: left; padding: .55rem .8rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+thead th {
+  position: sticky; top: 0;
+  background: var(--surface-2);
+  font-family: "IBM Plex Mono", monospace; font-weight: 500;
+  font-size: .74rem; letter-spacing: .04em; text-transform: uppercase;
+  color: var(--muted);
+  border-bottom: 1px solid var(--border-strong);
+}
+tbody tr:last-child td { border-bottom: 0; }
+tbody tr:hover td { background: color-mix(in srgb, var(--accent-soft) 40%, transparent); }
+td code, th code { white-space: normal; }
+td.mono, .num { font-variant-numeric: tabular-nums; }
+
+/* callout */
+.note {
+  border-left: 3px solid var(--accent);
+  background: var(--accent-soft);
+  border-radius: 0 8px 8px 0;
+  padding: .8rem 1rem;
+  margin: 0 0 1.4rem;
+  font-size: .92rem;
+  color: var(--ink-soft);
+  max-width: var(--maxprose);
+}
+.note b { color: var(--accent-ink); }
+
+/* pills */
+.pill {
+  font-family: "IBM Plex Mono", monospace; font-size: .72rem;
+  border-radius: 999px; padding: .12rem .5rem; white-space: nowrap;
+  border: 1px solid var(--border-strong); color: var(--muted); background: var(--surface);
+}
+.pill.warn { color: var(--sev-high); border-color: color-mix(in srgb, var(--sev-high) 40%, var(--border)); background: var(--sev-high-bg); }
+
+/* bug cards */
+.bugs { display: flex; flex-direction: column; gap: 1rem; }
+.bug {
+  border: 1px solid var(--border);
+  border-left-width: 4px;
+  border-radius: 10px;
+  background: var(--surface);
+  padding: 1.1rem 1.2rem 1rem;
+  box-shadow: var(--shadow);
+  scroll-margin-top: 5rem;
+}
+.bug > p, .bug > ul { max-width: none; }
+.bug.crit { border-left-color: var(--sev-crit); }
+.bug.high { border-left-color: var(--sev-high); }
+.bug.min  { border-left-color: var(--sev-min); }
+.bug header { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem; margin-bottom: .55rem; }
+.bug h3 { margin: 0; font-size: 1.04rem; flex: 1 1 15rem; }
+.bug .bug-id {
+  font-family: "IBM Plex Mono", monospace; font-weight: 600; font-size: .8rem;
+  padding: .12rem .5rem; border-radius: 6px;
+  background: var(--surface-2); color: var(--ink-soft); border: 1px solid var(--border);
+}
+.sev-chip {
+  font-family: "IBM Plex Mono", monospace; font-size: .68rem; letter-spacing: .08em; text-transform: uppercase;
+  padding: .16rem .5rem; border-radius: 999px; font-weight: 600;
+}
+.crit .sev-chip { background: var(--sev-crit-bg); color: var(--sev-crit); }
+.high .sev-chip { background: var(--sev-high-bg); color: var(--sev-high); }
+.min  .sev-chip { background: var(--sev-min-bg);  color: var(--sev-min); }
+.bug .fix { font-size: .9rem; margin-top: .5rem; padding-top: .5rem; border-top: 1px dashed var(--border-strong); }
+.bug .fix b { color: var(--accent-ink); }
+
+/* legend */
+.legend { display: flex; flex-wrap: wrap; gap: 1rem; margin: 0 0 1.6rem; font-size: .86rem; }
+.legend span { display: inline-flex; align-items: center; gap: .4rem; color: var(--muted); }
+.legend i { width: .8rem; height: .8rem; border-radius: 3px; display: inline-block; }
+.legend .c1 { background: var(--sev-crit); }
+.legend .c2 { background: var(--sev-high); }
+.legend .c3 { background: var(--sev-min); }
+
+.footer { max-width: 82rem; margin: 0 auto; padding: 2rem clamp(1rem,3vw,2rem) 3rem; color: var(--muted); font-size: .82rem; border-top: 1px solid var(--border); }
+.footer code { font-size: .9em; }
+
+/* responsive */
+@media (max-width: 60rem) {
+  .shell { grid-template-columns: 1fr; }
+  .sidenav {
+    position: static;
+    max-height: 42vh; overflow-y: auto;
+    padding: 1rem .2rem; margin-bottom: .5rem;
+    border: 1px solid var(--border); border-radius: 10px; background: var(--surface);
+  }
+  .sidenav h2:first-child { margin-top: .2rem; }
+  main { padding-top: 1.4rem; }
+  .topbar .brand span { display: none; }
+}
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
+</style>
+
+<header class="topbar">
+  <span class="brand">Komputasi DTSL <span>· Dokumentasi Sistem</span></span>
+  <span class="spacer"></span>
+  <a class="jump" href="#s8">▲ Potensi Bug</a>
+  <button class="theme-toggle" id="themeBtn" aria-label="Ganti tema" title="Ganti tema">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+  </button>
+</header>
+
+<div class="shell">
+
+  <nav class="sidenav" aria-label="Daftar isi">
+    <h2>Bagian</h2>
+    <ol id="toc">
+      <li><a href="#s1"><span class="n">1</span> Arsitektur &amp; Komponen</a></li>
+      <li><a href="#s2"><span class="n">2</span> Struktur File</a></li>
+      <li><a href="#s3"><span class="n">3</span> Model Data</a></li>
+      <li><a href="#s4"><span class="n">4</span> Konfigurasi</a></li>
+      <li><a href="#s5"><span class="n">5</span> Routing &amp; Konvensi</a></li>
+      <li><a href="#s6"><span class="n">6</span> Alur Logic Sistem</a></li>
+    </ol>
+    <ol class="sub">
+      <li><a href="#s6-1"><span class="n">6.1</span> Data awal form</a></li>
+      <li><a href="#s6-2"><span class="n">6.2</span> Fire-and-Verify</a></li>
+      <li><a href="#s6-3"><span class="n">6.3</span> Request_Type</a></li>
+      <li><a href="#s6-4"><span class="n">6.4</span> Renewal</a></li>
+      <li><a href="#s6-5"><span class="n">6.5</span> Antrean</a></li>
+      <li><a href="#s6-6"><span class="n">6.6</span> Hardware-locked</a></li>
+      <li><a href="#s6-7"><span class="n">6.7</span> Kuota lisensi</a></li>
+      <li><a href="#s6-8"><span class="n">6.8</span> Approve</a></li>
+      <li><a href="#s6-9"><span class="n">6.9</span> Reject</a></li>
+      <li><a href="#s6-10"><span class="n">6.10</span> Revoke &amp; cleanup</a></li>
+      <li><a href="#s6-11"><span class="n">6.11</span> Retensi data</a></li>
+      <li><a href="#s6-12"><span class="n">6.12</span> Maintenance</a></li>
+      <li><a href="#s6-13"><span class="n">6.13</span> Alur Mitra</a></li>
+      <li><a href="#s6-14"><span class="n">6.14</span> Audit Gemini</a></li>
+      <li><a href="#s6-15"><span class="n">6.15</span> Agenda</a></li>
+      <li><a href="#s6-16"><span class="n">6.16</span> Autentikasi</a></li>
+      <li><a href="#s6-17"><span class="n">6.17</span> Trigger cron</a></li>
+    </ol>
+    <ol id="toc2">
+      <li><a href="#s7"><span class="n">7</span> Referensi API</a></li>
+    </ol>
+    <ol class="sub">
+      <li><a href="#s7-1"><span class="n">7.1</span> Publik / Mahasiswa</a></li>
+      <li><a href="#s7-2"><span class="n">7.2</span> Admin — Dashboard</a></li>
+      <li><a href="#s7-3"><span class="n">7.3</span> Admin — Maintenance</a></li>
+      <li><a href="#s7-4"><span class="n">7.4</span> Admin — Laporan/Agenda</a></li>
+      <li><a href="#s7-5"><span class="n">7.5</span> Mitra — Publik</a></li>
+      <li><a href="#s7-6"><span class="n">7.6</span> Mitra — Admin</a></li>
+      <li><a href="#s7-7"><span class="n">7.7</span> device-inventory</a></li>
+    </ol>
+    <ol id="toc3">
+      <li><a href="#s8"><span class="n">8</span> Potensi Bug &amp; Temuan</a></li>
+      <li><a href="#s9"><span class="n">9</span> device-inventory</a></li>
+    </ol>
+  </nav>
+
+  <main>
+    <p class="eyebrow">Referensi Teknis · Basis Kode STABLE 20.0</p>
+    <h1>Dokumentasi Sistem — Layanan Komputasi DTSL FT UGM</h1>
+    <p class="lede">Alur logic backend, referensi API lengkap, dan katalog potensi bug untuk platform pendaftaran &amp; manajemen Laboratorium Komputasi DTSL. Dokumen ini ditujukan untuk dibaca manusia maupun agen otomatis.</p>
+    <div class="meta">
+      <span><b>Versi dokumen</b> 1.0</span>
+      <span><b>Dibuat</b> 2026-08-31</span>
+      <span><b>Backend</b> Google Apps Script (V8)</span>
+      <span><b>Database</b> Google Spreadsheet</span>
+      <span><b>Frontend</b> GitHub Pages</span>
+    </div>
+    <div class="note">Melengkapi <code>RULES.md</code> (aturan pengembangan) dan <code>system_features_summary.md</code> (rangkuman fitur non-teknis). Sumber tunggal yang setara: <code>SYSTEM_DOCUMENTATION.md</code> di root repo.</div>
+
+    <!-- ======================= 1 ======================= -->
+    <section id="s1">
+      <h2><span class="secno">01</span> Arsitektur &amp; Komponen</h2>
+
+      <div class="scroll"><pre class="ascii">┌─────────────────────────┐      HTTPS GET (?path=...)          ┌───────────────────────────┐
+│ Frontend (GitHub Pages)  │ ─────────────────────────────────▶ │ Google Apps Script        │
+│ dtslftugm.github.io/     │ ◀──────────── JSON ─────────────── │ Web App (doGet/doPost)    │
+│ komputasi/               │      POST no-cors (fire&forget)     │ executeAs: USER_DEPLOYING  │
+│  index.html   (form)     │                                    │ access: ANYONE_ANONYMOUS   │
+│  admin.html   (dashboard)│                                    └──────────────┬────────────┘
+│  reports.html (publik)   │                                                   │ SpreadsheetApp / DriveApp / GmailApp
+│  maintenance.html        │                                                   ▼
+│  quisioner.html          │                                    ┌───────────────────────────┐
+│  upload-bukti.html       │                                    │ Google Spreadsheet         │
+└─────────────────────────┘                                    │ 1nXsKLnQ2Z4a...            │
+                                                                │ Response · Mitra · Komputer │
+   Gemini API ◀── UrlFetchApp ── GAS                            │ SW-List · Users · Config …  │
+   generativelanguage.googleapis.com                            └───────────────────────────┘</pre></div>
+
+      <div class="scroll"><table>
+        <thead><tr><th>Lapisan</th><th>Teknologi</th><th>Lokasi</th></tr></thead>
+        <tbody>
+          <tr><td><b>Backend / API</b></td><td>Google Apps Script (V8), standalone script <code>1Owploaytg…Fv9CHZ</code></td><td>file <code>*.gs</code> di root repo</td></tr>
+          <tr><td><b>Database</b></td><td>Google Spreadsheet <code>1nXsKLnQ2Z4aSnQVLrax-dCM34MEx9EMOD1qwoUjaKQs</code></td><td>—</td></tr>
+          <tr><td><b>Frontend</b></td><td>HTML + Bootstrap + jQuery/Select2 + vanilla JS (ES5)</td><td><code>frontend/</code>, hosting GitHub Pages</td></tr>
+          <tr><td><b>Penyimpanan berkas</b></td><td>Google Drive (folder <code>UPLOAD_FOLDER_ID</code> + folder auto-create Mitra)</td><td>—</td></tr>
+          <tr><td><b>Email</b></td><td><code>GmailApp</code> / <code>MailApp</code></td><td>—</td></tr>
+          <tr><td><b>AI Auditor</b></td><td>Gemini (<code>gemini-flash-latest</code>) via REST</td><td><code>GeminiAuditor.gs</code></td></tr>
+          <tr><td><b>device-inventory</b></td><td>GAS terpisah + Node gateway + PowerShell agent</td><td><code>device-inventory/</code> — <b>tidak dipakai</b></td></tr>
+        </tbody>
+      </table></div>
+
+      <ul>
+        <li><b>Zona waktu</b>: <code>appsscript.json</code> → <code>Asia/Bangkok</code> (UTC+7, sama dengan WIB, tanpa DST).</li>
+        <li><b>Runtime</b>: V8, <code>exceptionLogging: STACKDRIVER</code>.</li>
+        <li><b>Deploy</b>: Web App. <code>clasp</code> untuk push kode. <code>.claspignore</code> hanya mengunggah <code>*.gs</code>, <code>*.html</code>, <code>appsscript.json</code> — folder <code>frontend/</code> &amp; <code>device-inventory/</code> <b>tidak</b> ikut ke project GAS.</li>
+        <li>Frontend <code>frontend/js/config.js</code> menyimpan <code>API_URL</code> (URL Web App <code>/exec</code>) secara publik.</li>
+      </ul>
+    </section>
+
+    <!-- ======================= 2 ======================= -->
+    <section id="s2">
+      <h2><span class="secno">02</span> Struktur File &amp; Tanggung Jawab</h2>
+      <div class="scroll"><table>
+        <thead><tr><th>File</th><th>Isi utama</th></tr></thead>
+        <tbody>
+          <tr><td><code>Config.gs</code></td><td><code>SPREADSHEET_ID</code>, <code>getSS()</code> (lazy + cache), <code>getConfig()</code> (cache seluruh sheet Config), <code>getSheet()</code>, dropdown helper, <code>getSoftwareRules()</code>, <code>getDetailedSoftwareList()</code>, <code>getSoftwareLinkMap()</code>, <code>getWebAppUrl()</code>, <code>getSessionDuration()</code></td></tr>
+          <tr><td><code>Utils.gs</code></td><td><code>generateRequestId()</code>, <code>generateAnydeskPassword()</code>, <code>getSemester()</code>, <code>parseDateSheet()</code>, formatter tanggal, <code>writeLog()</code>, <code>isSameDay()</code>, <code>normalizeSheetDates()</code>, <code>include()</code></td></tr>
+          <tr><td><code>API.gs</code></td><td>Router <code>doGet(e)</code>/<code>doPost(e)</code>, <code>createJSONResponse()</code>, seluruh wrapper <code>api*</code>, <code>submitTextData()</code>, <code>uploadFileAndUpdateRow()</code>, seluruh routine email, <code>getRenewalData()</code>, auth (<code>processLogin</code>/<code>checkAuth</code>/<code>logout</code>), fungsi workflow Mitra, <code>getEmailsByRole()</code></td></tr>
+          <tr><td><code>Admin.gs</code></td><td>Restriksi software (<code>checkSoftwareRestrictions</code>, <code>isLabOnlySoftware</code>), <code>getAvailableComputers()</code>, <code>getComputerDetails()</code>, <code>approveRequest()</code>, <code>rejectRequest()</code>, <code>revokeRequest()</code>, <code>releaseComputer()</code>, <code>claimSoftwareLicenses()</code>/<code>releaseSoftwareLicenses()</code>/<code>checkLicenseQuotas()</code>, <code>completeLicenseCleanup()</code>, <code>getPendingRequests()</code>, laporan/statistik, maintenance, agenda, maintenance mobile</td></tr>
+          <tr><td><code>Trigger.gs</code></td><td><code>sendExpirationReminders()</code>, <code>autoRevokeExpired()</code>, <code>autoCheckSoftwareLicenses()</code> + <code>getExpiringLicenses()</code> + <code>sendAdminSoftwareAlertToAll()</code>, <code>checkDelayedCleanupTasks()</code>, <code>getExpiredUsage()</code>, <code>createDailyTriggers()</code>, <code>setupHourlyGeminiTrigger()</code></td></tr>
+          <tr><td><code>GeminiAuditor.gs</code></td><td><code>auditAllPending()</code>, <code>processRowWithGemini()</code>, <code>callGemini15Flash()</code>, <code>updateGeminiCell()</code>, <code>extractFileIdFromUrl()</code>, <code>apiCheckAuditResult()</code>, <code>debugListModels()</code></td></tr>
+          <tr><td><code>frontend/js/api-client.js</code></td><td><code>APIClient</code> — pemetaan fungsi → <code>path</code>, <code>run()</code>, <code>jsonpRequest()</code> (fetch GET, antrean serial, timeout 35 dtk), wrapper endpoint</td></tr>
+          <tr><td><code>frontend/js/app.js</code></td><td>Logika form mahasiswa: dropdown, restriksi, kalender, deteksi returning-user, Fire-and-Verify, konfirmasi pembulatan Mitra</td></tr>
+          <tr><td><code>frontend/js/admin.js</code></td><td>Dashboard admin: login, tabel permohonan, modal proses/approve/reject/revoke, agenda, banner lisensi</td></tr>
+          <tr><td><code>reports.js · maintenance.js · quisioner.js · ui-helper.js</code></td><td>Halaman laporan publik, form maintenance mobile, kuisioner, helper UI</td></tr>
+        </tbody>
+      </table></div>
+      <div class="note"><b>Kebijakan (RULES.md §12):</b> dilarang membuat file <code>.gs</code> baru — semua fungsi baru masuk ke file yang sudah ada.</div>
+    </section>
+
+    <!-- ======================= 3 ======================= -->
+    <section id="s3">
+      <h2><span class="secno">03</span> Model Data (Google Sheets sebagai Database)</h2>
+      <p>Semua akses kolom <b>case-insensitive + trim</b>, tapi <b>spasi vs underscore harus tepat</b> (RULES.md §1). Pola umum: baca <code>getDataRange().getValues()</code>, baris 0 = header, map <code>header→index</code>.</p>
+
+      <h3>3.1 Sheet <code>Response</code> — permohonan internal (mahasiswa &amp; staf)</h3>
+      <p>Header resmi &amp; berurutan — lihat <code>RULES.md §6</code> untuk 38 kolom lengkap. Kolom kunci:</p>
+      <div class="scroll"><table>
+        <thead><tr><th>Kolom</th><th>Peran dalam logic</th></tr></thead>
+        <tbody>
+          <tr><td><code>Timestamp</code></td><td>dibuat <code>submitTextData</code>; dipakai window verifikasi Fire-and-Verify</td></tr>
+          <tr><td><code>Email Address</code>, <code>Email UGM</code></td><td>tujuan email; keduanya digabung (dedup) untuk notifikasi</td></tr>
+          <tr><td><code>NIM</code></td><td>identitas returning-user; normalisasi <code>replace(/\s/g,'').toUpperCase()</code></td></tr>
+          <tr><td><code>Topik / Judul</code></td><td>dibandingkan Gemini vs dokumen; normalisasi <code>trim().toLowerCase().substring(0,100)</code></td></tr>
+          <tr><td><code>Software</code></td><td>daftar dipisah koma; dipetakan ke <code>SW-List</code></td></tr>
+          <tr><td><code>Request_ID</code></td><td><b>identitas utama</b> (<code>REQ-YYYYMMDD-NNNN</code>). Untuk renewal, ID <b>dipakai ulang</b> (satu ID di banyak baris)</td></tr>
+          <tr><td><code>Request_Type</code></td><td><code>Cloud License</code> / <code>Borrow License</code> / <code>Akses Lisensi Server</code> / <code>Komputer</code> / <code>Lisensi + Komputer</code></td></tr>
+          <tr><td><code>Needs_Computer</code></td><td>boolean</td></tr>
+          <tr><td><code>Preferred_Computer</code></td><td>pilihan user (atau <code>ANTREAN</code>) — juga "reservasi" saat pending</td></tr>
+          <tr><td><code>Status</code></td><td><code>Pending - [Tahap]</code> / <code>ANTREAN</code> (uppercase!) / <code>Granted</code> / <code>Rejected</code> / <code>Revoked</code> / <code>Expired</code> / <code>Renewed</code></td></tr>
+          <tr><td><code>Approval_Date</code>, <code>Assigned_Computer</code></td><td>diisi saat approve</td></tr>
+          <tr><td><code>Expiration_Date</code></td><td>kadaluarsa lisensi software</td></tr>
+          <tr><td><code>Seat_Expiration</code></td><td>kadaluarsa hak pakai unit fisik (hanya jika ada komputer)</td></tr>
+          <tr><td><code>Extension_Count</code></td><td>jumlah perpanjangan</td></tr>
+          <tr><td><code>Activation_Key</code></td><td>key Borrow License</td></tr>
+          <tr><td><code>Cleanup_Date</code></td><td><code>Expiration_Date + Grace_Period</code> (default 60 hari); pemicu pembersihan profil Windows</td></tr>
+          <tr><td><code>Progres Sebelumnya</code>, <code>Target Selanjutnya</code>, <code>Kendala</code></td><td>jurnal perpanjangan</td></tr>
+          <tr><td><code>Gemini</code></td><td>JSON hasil audit AI + warna sel</td></tr>
+          <tr><td><code>Admin_Notes</code></td><td>ditampilkan di email; menyimpan <b>tag anti-duplikat</b> reminder (<code>[REMINDER_SENT_H3]</code>, <code>[CLEANUP_WARNING_SENT]</code>, …)</td></tr>
+        </tbody>
+      </table></div>
+
+      <h3>3.2 Sheet <code>Mitra</code> — permohonan eksternal / pihak ketiga</h3>
+      <p>Dibuat otomatis oleh <code>submitTextData</code> bila belum ada. Header (dari kode):</p>
+      <div class="scroll"><pre>Timestamp, Email Address, Nama, NIK / NPWP, Asal Institusi, Alamat Institusi, Phone,
+Jangka Waktu, Software, Surat Keterangan, Identitas KTP / NPWP, Surat Persetujuan Kadep,
+Invoice, Bukti Pembayaran, Needs_Computer, Computer_Room_Preference, Preferred_Computer,
+Status, Request_ID, Admin_Notes, Approval_Date, Assigned_Computer, Expiration_Date,
+Activation_Key, Cleanup_Date</pre></div>
+      <p>Nilai <code>Status</code> khusus Mitra: <code>Pending - Izin</code> → <code>Pending - Invoice</code> → <code>Pending - Payment</code> → <code>Pending - Approval</code> → <code>Pending - Aktivasi</code> → <code>Granted</code> (lihat §6.13).</p>
+
+      <h3>3.3 Sheet <code>Komputer</code></h3>
+      <div class="scroll"><table>
+        <thead><tr><th>Kolom</th><th>Keterangan</th></tr></thead>
+        <tbody>
+          <tr><td>Kolom <b>A</b> = <code>Kode_Aset</code></td><td>dipakai <code>apiGetUnitByAssetCode</code> (scan QR)</td></tr>
+          <tr><td><code>Nama_Komputer</code></td><td>identitas unit (hostname)</td></tr>
+          <tr><td><code>Lokasi</code></td><td><code>Ruang Penelitian</code> / <code>Ruang Komputer 1</code> / <code>Ruang Komputer 2</code></td></tr>
+          <tr><td><code>Kategori</code></td><td>hanya <code>Laboratorium</code> yang ditawarkan ke user</td></tr>
+          <tr><td><code>Status</code></td><td><code>Available</code> / <code>In Use</code> / <code>In Maintenance</code> / <code>Pending Repair</code></td></tr>
+          <tr><td><code>Software_Installed</code></td><td>informasional (source of truth hardware-lock = <code>SW-List.Installed_On</code>)</td></tr>
+          <tr><td><code>Nama_Pengguna</code>, <code>User_Email</code>, <code>Request_ID</code></td><td>okupan saat ini (diisi approve, dibersihkan <code>completeMaintenance</code>)</td></tr>
+          <tr><td><code>Expiration_Date</code></td><td>= <code>Seat_Expiration</code> permohonan (untuk rotasi)</td></tr>
+          <tr><td><code>ANYDESK_ID</code>, <code>ANYDESK_PASSWORD</code>, <code>IP_ADDR</code></td><td>kredensial remote (hanya relevan Ruang Penelitian)</td></tr>
+          <tr><td><code>Notes</code></td><td>penanda <code>[NOTE]</code> / <code>[ISSUE]</code> / <code>[MANUAL]</code> untuk eskalasi status</td></tr>
+          <tr><td><code>Last_Maintenance_Date</code></td><td>dicatat saat <code>completeMaintenance</code></td></tr>
+        </tbody>
+      </table></div>
+
+      <h3>3.4 Sheet <code>SW-List</code></h3>
+      <div class="scroll"><table>
+        <thead><tr><th>Kolom</th><th>Keterangan</th></tr></thead>
+        <tbody>
+          <tr><td><code>Product</code></td><td>nama software (key)</td></tr>
+          <tr><td><code>Vendor</code></td><td><code>CSI</code>, <code>PTV</code>, <code>Bentley</code>, … — <code>CSI</code>/<code>PTV</code> dianggap <b>auto-release</b> (tak butuh cleanup manual)</td></tr>
+          <tr><td><code>InUse</code></td><td>konter lisensi terpakai (<code>+1</code> saat approve, <code>-1</code> saat release/cleanup)</td></tr>
+          <tr><td><code>Quota</code></td><td>kapasitas maksimum; kosong = tak terbatas (<code>-1</code>)</td></tr>
+          <tr><td><code>Expired_Date</code></td><td>masa kontrak vendor; software kadaluarsa disembunyikan dari form</td></tr>
+          <tr><td><code>Rules</code></td><td>dipisah koma, contoh: <code>Cloud License, Borrow License, Akses Lisensi Server, Ruang Penelitian</code></td></tr>
+          <tr><td><code>Installed_On</code></td><td>comma-separated hostname → <b>hardware-locked</b> bila terisi</td></tr>
+          <tr><td><code>Manual_Guide_Link</code>, <code>Vendor_Download_Link</code></td><td>disematkan di email approval</td></tr>
+        </tbody>
+      </table></div>
+
+      <h3>3.5 Sheet lain</h3>
+      <div class="scroll"><table>
+        <thead><tr><th>Sheet</th><th>Kolom / isi</th></tr></thead>
+        <tbody>
+          <tr><td><code>Users</code></td><td><code>Email</code>, <code>Password</code> (<b>plaintext</b>), <code>Nama</code>, <code>Role</code>, <code>Status</code> (<code>Aktif</code>/<code>Nonaktif</code>). Role: <code>admin</code> (admin komputasi), <code>admin server</code>, <code>biro</code>, <code>keuangan</code>, <code>pengadaan</code></td></tr>
+          <tr><td><code>Config</code></td><td><code>Key</code>, <code>Value</code> (lihat §4)</td></tr>
+          <tr><td><code>Dosen</code></td><td><code>Inisial</code>, <code>Nama</code>, <code>Status</code> (<code>AKTIF</code>)</td></tr>
+          <tr><td><code>Prodi</code>, <code>Universitas</code>, <code>Akses</code></td><td>kolom A = daftar opsi dropdown</td></tr>
+          <tr><td><code>Agenda</code></td><td><code>Ruangan</code>, <code>Nama Kegiatan</code>, <code>Waktu Mulai</code>, <code>Waktu Selesai</code>, <code>Deskripsi</code>, <code>Kode Peserta</code></td></tr>
+          <tr><td><code>Maintenance_Log</code></td><td><code>Timestamp</code>, <code>Computer_Name</code>, <code>Maintenance_Type</code>, <code>Tasks_Completed</code>, <code>Storage_Status</code>, <code>Issues_Found</code>, <code>Resolution</code>, <code>Status</code>, <code>Notes</code></td></tr>
+          <tr><td><code>Logs</code></td><td><code>Timestamp</code>, <code>Email</code>, <code>Action</code>, <code>Details</code> (via <code>writeLog</code>)</td></tr>
+          <tr><td><code>Quisioner_Responses</code></td><td>dibuat otomatis: <code>Timestamp, RequestID, Komputer, Fasilitas, Kebersihan, Administrasi, Software, Web Portal, Saran</code></td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <!-- ======================= 4 ======================= -->
+    <section id="s4">
+      <h2><span class="secno">04</span> Konfigurasi (sheet <code>Config</code>)</h2>
+      <p><code>getConfig(key, default)</code> membaca <b>seluruh</b> sheet Config sekali lalu meng-cache di variabel modul <code>_configCache</code> (per-eksekusi).</p>
+      <div class="scroll"><table>
+        <thead><tr><th>Key</th><th>Fungsi</th><th>Default di kode</th></tr></thead>
+        <tbody>
+          <tr><td><code>LOGO_BASE64</code>, <code>QR_BASE64</code>, <code>LOGO_URL</code>, <code>QR_URL</code></td><td>branding form</td><td><code>''</code></td></tr>
+          <tr><td><code>ADMIN_EMAIL</code></td><td>penerima notifikasi admin + <code>replyTo</code></td><td>—</td></tr>
+          <tr><td><code>UPLOAD_FOLDER_ID</code></td><td>folder Drive untuk <code>Surat Keterangan</code></td><td>wajib (error bila kosong)</td></tr>
+          <tr><td><code>GEMINI_API_KEY</code></td><td>API key auditor</td><td>—</td></tr>
+          <tr><td><code>SESSION_DURATION</code></td><td>durasi sesi admin (menit) → <code>getSessionDuration()</code> = menit×60 detik</td><td>— (kosong → <code>NaN</code>, lihat B14)</td></tr>
+          <tr><td><code>DURATION_REGULAR</code></td><td>durasi lisensi standar (hari)</td><td><code>30</code></td></tr>
+          <tr><td><code>SEAT_EXPIRATION</code></td><td>durasi seat Ruang Penelitian (hari)</td><td><code>14</code></td></tr>
+          <tr><td><code>Grace_Period</code></td><td>masa retensi data setelah expired (hari)</td><td><code>60</code></td></tr>
+          <tr><td><code>LICENSE_REMINDER_DAYS</code></td><td>ambang alert lisensi vendor</td><td><code>30</code></td></tr>
+          <tr><td><code>DOSEN_ALLOWLIST_RULES</code></td><td>baris allowlist statis untuk <code>getActiveSoftwareUsers</code></td><td><code>''</code></td></tr>
+          <tr><td><code>FRONTEND_URL</code> / <code>WEB_APP_URL</code></td><td><code>getWebAppUrl()</code> — prioritas: FRONTEND_URL → WEB_APP_URL → <code>ScriptApp.getService().getUrl()</code></td><td>—</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <!-- ======================= 5 ======================= -->
+    <section id="s5">
+      <h2><span class="secno">05</span> Routing &amp; Konvensi Request/Response</h2>
+
+      <h3>5.1 <code>doGet(e)</code></h3>
+      <ol class="body-list">
+        <li>Bila <code>e.parameter.path</code> termasuk route → dispatch ke <code>api*</code> yang sesuai, bungkus <code>createJSONResponse</code>.
+          <ul>
+            <li><code>path=konfirmasi-bayar-valid</code> → <b>return HTML</b> (bukan JSON) — magic link keuangan.</li>
+            <li>Selain itu → JSON / JSONP.</li>
+          </ul>
+        </li>
+        <li>Bila tak ada <code>path</code> tapi ada <code>page</code> (<code>admin</code>, <code>reports</code>) atau <code>renewal_id</code> → kirim <b>halaman HTML redirect</b> ke GitHub Pages (kompatibilitas QR/URL lama ke <code>/exec</code>).</li>
+        <li>Default → redirect ke <code>https://dtslftugm.github.io/komputasi/</code>.</li>
+      </ol>
+
+      <h3>5.2 <code>doPost(e)</code></h3>
+      <ul>
+        <li>Body = JSON (<code>e.postData.contents</code>), field <code>path</code> menentukan handler.</li>
+        <li>Dipakai untuk <code>upload-file</code> dan (via <code>mode: 'no-cors'</code>) fallback fire-and-forget.</li>
+        <li>Response opaque di sisi browser saat <code>no-cors</code> (frontend menganggap sukses).</li>
+      </ul>
+
+      <h3>5.3 Format response</h3>
+      <div class="scroll"><pre>// Sukses (mayoritas)
+{ "success": true, "data": { ... } }
+
+// Beberapa endpoint mengembalikan object mentah
+// (getPendingRequests, getStatisticsData, getMaintenanceList, ...)
+{ "success": true, "data": [...], "stats": {...} }
+
+// Gagal
+{ "success": false, "message": "&lt;pesan / err.toString()&gt;" }</pre></div>
+      <ul>
+        <li><code>createJSONResponse(data, e)</code>: jika ada <code>e.parameter.callback</code> → <code>ContentService</code> JavaScript (<code>callback(json)</code>), selain itu <code>application/json</code>.</li>
+        <li>Frontend menganggap gagal bila <code>response.success !== true</code> → <code>reject(new Error(message))</code>.</li>
+        <li>Timeout browser: <b>35 detik</b> (<code>AbortController</code>). Request di-serialize (antrean <code>requestQueue</code>).</li>
+      </ul>
+
+      <h3>5.4 Konvensi truthiness JSONP</h3>
+      <p>Karena parameter GET selalu string, kode memeriksa <code>x === true || x === 'true'</code> (contoh <code>needsComputer</code>, <code>isRenewal</code>).</p>
+    </section>
+
+    <!-- ======================= 6 ======================= -->
+    <section id="s6">
+      <h2><span class="secno">06</span> Alur Logic Sistem</h2>
+
+      <h3 id="s6-1">6.1 Pemuatan data awal (form mahasiswa)</h3>
+      <p><code>apiGetInitialData</code> → <code>getInitialData(renewalId)</code>:</p>
+      <ol class="body-list">
+        <li>Jika ada <code>renewal_id</code> → <code>getRenewalData()</code> untuk pre-fill.</li>
+        <li><b>Deteksi antrean aktif</b> (<code>hasActiveQueue</code>): scan 50 baris terakhir <code>Response</code>, <code>true</code> jika ada <code>Status === 'ANTREAN'</code>.</li>
+        <li><b>Deteksi returning-user</b>: bangun <code>historicalNims</code>, <code>historicalTopics</code> (NIM→judul terakhir), <code>historicalComputerMap</code> (NIM→unit yang masih dalam retensi berdasarkan <code>Cleanup_Date &gt;= hari ini</code>).</li>
+        <li>Kembalikan juga: <code>agendas</code>, <code>softwareList</code>, <code>prodiList</code>, <code>universitasList</code>, <code>dosenListDetailed</code>, <code>aksesList</code>, <code>softwareRules</code>, plus <code>logo</code>/<code>qr</code>/<code>logoUrl</code>/<code>qrUrl</code>.</li>
+      </ol>
+      <p><code>getDetailedSoftwareList()</code>:</p>
+      <ul>
+        <li>Skip software yang <code>Expired_Date &lt; hari ini</code>.</li>
+        <li><code>isAvailable = Quota &gt; InUse</code>; <code>quotaInfo = "(InUse/Quota)"</code>.</li>
+        <li>Untuk renewal: kurangi 1 dari <code>InUse</code> software yang sedang dipakai (exempt).</li>
+        <li>Hardware-locked: bila semua unit di <code>Installed_On</code> tidak <code>Available</code> → <code>hardwareOccupied = true</code>, <code>isAvailable</code> dipaksa <code>true</code> (agar bisa lanjut ANTREAN), <code>quotaInfo = "(Unit PC Sedang Dipakai)"</code>.</li>
+      </ul>
+
+      <h3 id="s6-2">6.2 Submit permohonan — pola Fire-and-Verify</h3>
+      <p>Masalah inheren: GAS via GET/JSONP sering <b>timeout palsu</b> (cold start 5–20 dtk + lock + email = 9–46 dtk) padahal data sudah tersimpan. Solusi (RULES.md §8, di <code>app.js</code>):</p>
+      <div class="scroll"><pre>User klik Submit
+  └─ collectFormData() → validateFormData()
+  └─ (Mitra &amp; durasi bukan kelipatan 30 hari → modal konfirmasi pembulatan billing)
+  └─ attemptSubmission():
+       submissionStartTime = new Date().toISOString()   ← DIBUAT ULANG tiap percobaan
+       api.submitRequest(formData)   (GET ?path=submit-request, timeout 35s)
+        ├─ sukses  → proceedWithFiles(requestId) → upload berkas → showSuccessModal → pollGeminiAudit
+        └─ TIMEOUT → pollVerifySubmission(): 6× polling @ 4s (delay awal 5s)
+                       memakai apiVerifySubmission(nim/email + submissionStartTime)
+             ├─ found     → proceedWithFiles(serverRequestId)
+             └─ not found → fireAndForgetSubmit(): POST no-cors submit-request + upload-file,
+                            tampilkan modal "cek email dalam 1-2 menit"</pre></div>
+      <p><code>submitTextData(reg, emailAddress)</code> (inti backend):</p>
+      <ol class="body-list">
+        <li>Pilih sheet: <code>Response</code>, atau <code>Mitra</code> bila <code>reg.keperluanPenggunaan === 'Mitra'</code> (auto-create + header bila perlu).</li>
+        <li>Non-renewal &amp; non-Mitra → <code>checkLicenseQuotas(reg.software)</code> (tolak bila kadaluarsa / kuota habis).</li>
+        <li>Renewal tanpa <code>preferredComputer</code> → ambil dari <code>getRenewalData(previousRequestId)</code>.</li>
+        <li>Non-renewal + <code>preferredComputer</code> (≠ <code>ANTREAN</code>) → <code>isComputerActuallyAvailable()</code> (tolak bila baru dipesan orang lain).</li>
+        <li><code>requestId</code> = <code>previousRequestId</code> (renewal) atau <code>generateRequestId()</code>.</li>
+        <li>Hitung <code>Request_Type</code> (lihat §6.3).</li>
+        <li><code>Status</code>: <code>reg.status</code> → (<code>ANTREAN</code> bila <code>preferredComputer === 'ANTREAN'</code>) → <code>Pending - Izin</code> bila <code>reg.requestType === 'Mitra'</code> <span class="pill warn">Bug B1</span> → else <code>Pending - Approval</code>. Normalisasi <code>antrean</code> → <code>ANTREAN</code> uppercase.</li>
+        <li>Di dalam <b><code>LockService.getScriptLock()</code> (15 dtk)</b>:
+          <ul>
+            <li>Renewal → tandai baris lama <code>Status = 'Renewed'</code>.</li>
+            <li>Batalkan <code>Cleanup_Date</code> lama pada baris email+komputer yang sama.</li>
+            <li><code>appendRow(newRow)</code>, set format tanggal <code>dd-MMM-yyyy</code>, <code>SpreadsheetApp.flush()</code>.</li>
+          </ul>
+        </li>
+        <li>Kirim email <b>non-blocking</b> hanya bila <code>reg.linkSurat</code> sudah ada (metode paste link). Bila metode upload → email dikirim nanti oleh <code>uploadFileAndUpdateRow</code>.</li>
+        <li>Return <code>{ success, rowIndex, sheetName, requestId, needsComputer, requestType }</code>.</li>
+      </ol>
+      <p><code>uploadFileAndUpdateRow()</code>: decode base64 → <code>folder.createFile()</code> di <code>UPLOAD_FOLDER_ID</code> → cari baris target (percaya <code>rowIndex</code> bila <code>Request_ID</code> cocok, else scan bottom-up) → tulis URL → bila target <code>Surat Keterangan</code>/<code>Surat Permohonan</code> → <code>sendNotificationEmails()</code>. <code>apiUploadFile</code> (POST) juga langsung memanggil <code>processRowWithGemini()</code>.</p>
+      <p><b>Email <code>sendNotificationEmails</code></b> (deteksi Mitra via kolom <code>asal institusi</code>/<code>nik / npwp</code>): Mahasiswa → email konfirmasi ke user + email <code>[NEW]</code>/<code>[RENEWAL]</code> ke <code>ADMIN_EMAIL</code>. Mitra → <code>sendEmailToMitra</code> + <code>sendAdminMitraNotification</code> + email ke semua <code>role = biro</code>.</p>
+
+      <h3 id="s6-3">6.3 Penentuan <code>Request_Type</code></h3>
+      <p><code>matchedRules</code> = union rules dari <code>SW-List</code> untuk tiap software (partial match: rule-key adalah substring dari nama pilihan, case-insensitive).</p>
+      <div class="scroll"><table>
+        <thead><tr><th>Kondisi</th><th><code>Request_Type</code></th></tr></thead>
+        <tbody>
+          <tr><td><code>needsComputer === true</code> &amp; ada software</td><td><code>Lisensi + Komputer</code></td></tr>
+          <tr><td><code>needsComputer === true</code> &amp; tanpa software</td><td><code>Komputer</code></td></tr>
+          <tr><td>tanpa komputer, rules mengandung <code>borrow license</code></td><td><code>Borrow License</code></td></tr>
+          <tr><td>tanpa komputer, rules mengandung <code>akses lisensi server</code></td><td><code>Akses Lisensi Server</code></td></tr>
+          <tr><td>tanpa komputer, rules mengandung <code>cloud license</code></td><td><code>Cloud License</code></td></tr>
+          <tr><td>fallback</td><td><code>Cloud License</code></td></tr>
+        </tbody>
+      </table></div>
+      <p><code>checkSoftwareRestrictions(softwareList)</code> (frontend &amp; endpoint <code>check-restrictions</code>): <code>requiresLab</code> = software tanpa Cloud/Server/Borrow → wajib komputer lab. <code>requiresNetwork</code> = tanpa Cloud/Borrow tapi ada Server → boleh laptop tapi harus di jaringan internal. <code>needsBorrowKey</code> = ada <code>borrow license</code>. <code>allowedRooms</code> = irisan ruang fisik yang disebut di rules.</p>
+
+      <h3 id="s6-4">6.4 Perpanjangan (Renewal)</h3>
+      <ul>
+        <li>Frontend menerima link <code>...github.io/komputasi/?renewal_id=REQ-...</code> (dari email reminder).</li>
+        <li><code>getRenewalData(requestId)</code>: cari baris <b>paling akhir</b> dengan ID tsb (apa pun statusnya), pre-fill semua field, hitung <code>renewalCount</code> (baris <code>granted</code>/<code>renewed</code>/<code>expired</code>), sertakan <code>previousExpirationDate</code>, <code>isComputerOccupied</code>, <code>assignedComputerLocation</code>, <code>currentOccupantRequestId</code>.</li>
+        <li>Submit renewal → <code>submitTextData</code> <b>memakai ulang</b> <code>Request_ID</code>, menandai baris lama <code>Renewed</code>, append baris baru <code>Pending - Approval</code>.</li>
+        <li>Saat approve renewal (<code>approveRequest</code> mendeteksi <code>isRenewal</code> bila ada baris lain ID sama <code>granted</code>/<code>renewed</code>):
+          <ul>
+            <li><code>Expiration_Date</code> <b>menyambung</b> dari <code>Expiration_Date</code> lama (bila masih future), else dari hari ini.</li>
+            <li><code>Seat_Expiration</code> idem dari seat lama.</li>
+            <li><code>Extension_Count</code> = max sebelumnya + 1.</li>
+            <li><b><code>claimSoftwareLicenses</code> di-skip</b> untuk renewal <span class="pill warn">Bug B2</span>.</li>
+          </ul>
+        </li>
+      </ul>
+
+      <h3 id="s6-5">6.5 Antrean (ANTREAN)</h3>
+      <ul>
+        <li>Frontend beralih ke "Mode Antrean" bila unit terpakai / hardware-locked penuh → tombol jadi "Buat Antrean", mengirim <code>status: 'Antrean'</code> (dan/atau <code>preferredComputer: 'ANTREAN'</code>).</li>
+        <li>Backend menormalkan ke <code>ANTREAN</code> uppercase penuh — <b>wajib</b> agar <code>hasActiveQueue</code> &amp; filter dashboard bekerja (RULES.md §9).</li>
+        <li><code>getAvailableComputers</code> menampilkan unit <code>Available</code> <b>dan</b> <code>In Use</code> (agar bisa dipilih untuk antre); <code>isAvailable</code> hanya <code>true</code> untuk <code>Available</code> yang tidak di baris pending.</li>
+        <li>Fairness / anti-monopoli: user 2 periode (28 hari) &amp; ada pengantre → perpanjangan diblokir frontend. Backend menghitung <code>periodCount = sessionCountMap[id] + 1</code>.</li>
+      </ul>
+
+      <h3 id="s6-6">6.6 Software hardware-locked (<code>Installed_On</code>)</h3>
+      <ul>
+        <li>Bila <code>SW-List.Installed_On</code> terisi → software hanya bisa di unit-unit itu.</li>
+        <li>Frontend menolak bila user memilih &gt;1 software hardware-locked sekaligus (butuh &gt;1 PC fisik berbeda).</li>
+        <li>Bila semua unit terkait penuh → layar informatif "Unit Khusus Tidak Tersedia" + opsi <b>Daftar Antrean</b> atau <b>Pilih Software Lain</b>.</li>
+        <li>Source of truth = <code>Installed_On</code> di <code>SW-List</code>, <b>bukan</b> <code>Software_Installed</code> di <code>Komputer</code>.</li>
+      </ul>
+
+      <h3 id="s6-7">6.7 Kuota lisensi (<code>InUse</code> / <code>Quota</code>)</h3>
+      <div class="scroll"><table>
+        <thead><tr><th>Operasi</th><th>Fungsi</th><th>Efek pada <code>InUse</code></th></tr></thead>
+        <tbody>
+          <tr><td>Submit (non-renewal, non-Mitra)</td><td><code>checkLicenseQuotas</code></td><td>hanya cek, tak menulis</td></tr>
+          <tr><td>Approve (non-renewal)</td><td><code>claimSoftwareLicenses</code></td><td><code>+1</code> (di bawah lock, re-read, cek quota lagi)</td></tr>
+          <tr><td>Approve (renewal)</td><td>—</td><td><b>tidak diubah</b> (Bug B2)</td></tr>
+          <tr><td>Revoke — Borrow / vendor CSI·PTV</td><td><code>releaseSoftwareLicenses</code></td><td><code>-1</code> langsung</td></tr>
+          <tr><td>Revoke — Cloud/Server</td><td>ditunda</td><td><code>-1</code> baru saat <code>completeLicenseCleanup</code></td></tr>
+        </tbody>
+      </table></div>
+      <p>Pencocokan nama software = <b>case-insensitive exact</b> pada <code>claim</code>/<code>release</code>, tapi <code>checkLicenseQuotas</code> memakai <b>exact match case-sensitive</b>.</p>
+
+      <h3 id="s6-8">6.8 Approve permohonan</h3>
+      <p><code>approveRequest(requestId, adminNotes, activationKey, anydeskPassword, newComputerName, customExpirationDate, customSeatExpirationDate, rowIndexOverride, sheetName)</code>:</p>
+      <ol class="body-list">
+        <li>Cari baris: prioritas <code>rowIndexOverride</code> (bila ID cocok &amp; status pending/antrean/kosong), fallback scan bottom-up.</li>
+        <li>Deteksi <code>isRenewal</code> (ada baris lain ID sama <code>granted</code>/<code>renewed</code>).</li>
+        <li><b>Hitung durasi</b>:
+          <ul>
+            <li><code>licenseDays</code> = <code>DURATION_REGULAR</code> (30), <b>tapi</b> = <code>SEAT_EXPIRATION</code> (14) bila (semua software strictly Ruang Penelitian &amp; room = Ruang Penelitian) atau (ada Server license &amp; room = Ruang Penelitian).</li>
+            <li><code>Expiration_Date</code> = <code>customExpirationDate</code> atau <code>baseDate + licenseDays</code>.</li>
+            <li><code>Seat_Expiration</code> (hanya bila <code>Request_Type</code> mengandung "Komputer"): <code>customSeatExpirationDate</code> atau <code>seatBaseDate + (Ruang Penelitian ? 14 : 30)</code>.</li>
+            <li>Renewal → <code>baseDate</code>/<code>seatBaseDate</code> = tanggal lama (bila masih future).</li>
+          </ul>
+        </li>
+        <li>Tulis <code>Status='Granted'</code>, <code>Admin_Notes</code>, <code>Approval_Date</code>, <code>Expiration_Date</code>, <code>Seat_Expiration</code>, <code>Extension_Count</code>, <code>Activation_Key</code>.</li>
+        <li>Non-renewal → <code>claimSoftwareLicenses</code>.</li>
+        <li>Bila ada komputer (≠ <code>Auto Assign</code>): di bawah <b>lock 10 dtk</b> — cek unit tidak dipakai <code>Request_ID</code> lain; <code>Komputer.Status = 'In Use'</code>, isi <code>Nama_Pengguna</code>/<code>User_Email</code>/<code>Request_ID</code>/<code>Expiration_Date</code> (= seat exp); bila lokasi aktual ≠ preferensi → update <code>Computer_Room_Preference</code>; <b>AnyDesk password</b> di-generate hanya untuk <code>Ruang Penelitian</code> (<code>generateAnydeskPassword</code> = base64 dari <code>"Nama#YYYY-MM-DD"</code>), ruang lain → <code>"-"</code>.</li>
+        <li><code>logMaintenanceActivity(...)</code>.</li>
+        <li><code>sendApprovalEmail(updatedRowData, sheetName)</code> — expiry, catatan admin, akses komputer (AnyDesk hanya Ruang Penelitian), Activation Key (Borrow), panduan &amp; link download per software.</li>
+        <li>Return <code>{ success: true, message: "OK_V3" }</code>.</li>
+      </ol>
+
+      <h3 id="s6-9">6.9 Reject permohonan</h3>
+      <p><code>rejectRequest(requestId, adminNotes, sheetName)</code>:</p>
+      <ol class="body-list">
+        <li>Cari baris pending bottom-up, set <code>Status='Rejected'</code> + <code>Admin_Notes</code>, <code>flush()</code>.</li>
+        <li>Bebaskan komputer (<code>Assigned_Computer</code> atau <code>Preferred_Computer</code>) → <code>updateComputerStatus(comp, 'Available', ...)</code>.</li>
+        <li><code>sendRejectionEmail()</code>.</li>
+        <li><code>logMaintenanceActivity('Penolakan Permohonan')</code>.</li>
+      </ol>
+      <div class="note">Reject <b>tidak</b> menyentuh <code>InUse</code> (karena belum di-claim). Benar untuk permohonan baru.</div>
+
+      <h3 id="s6-10">6.10 Revoke &amp; pembersihan lisensi 2 fase</h3>
+      <p><code>revokeRequest(requestId, adminNotes, rowIndex, sheetName)</code>:</p>
+      <ol class="body-list">
+        <li>Cari baris terakhir ID tsb yang <b>bukan</b> <code>revoked</code>/<code>rejected</code>.</li>
+        <li>Tentukan <code>finalStatus</code>: default <code>Revoked</code>; <code>Expired</code> <b>langsung</b> bila semua vendor ∈ {CSI, PTV} atau <code>Request_Type</code> = Borrow/pinjam.</li>
+        <li>Di bawah <b>lock 10 dtk</b>: bila status sudah <code>revoked</code>/<code>expired</code>/<code>rejected</code> → return sukses (idempoten). Else set <code>finalStatus</code>, append note <code>[REVOKED]:</code>/<code>[EXPIRED]:</code>.</li>
+        <li>Bila ada komputer → <code>releaseComputer(comp)</code> → <code>Komputer.Status = 'In Maintenance'</code>. <b>Data user di sheet Komputer belum dihapus</b> (agar admin tahu okupan terakhir). Set <code>Cleanup_Date = Expiration_Date + Grace_Period</code>.</li>
+        <li><b>Fase 1 pelepasan lisensi</b>: hanya bila <code>isAutoRelease</code> (Borrow / CSI·PTV) → <code>releaseSoftwareLicenses</code>. Untuk Cloud/Server → <b>ditunda</b>.</li>
+        <li><code>logMaintenanceActivity('Pencabutan Akses')</code>.</li>
+        <li>Email pencabutan ke user (dual PC+lisensi → peringatan retensi H+60; lisensi saja → link kuisioner).</li>
+      </ol>
+      <p><code>completeLicenseCleanup(requestId, rowIndex, sendEmailConfirm, preloadedContext)</code> — <b>Fase 2</b> (admin sudah hapus akun di portal vendor): cari baris ID tsb berstatus <code>revoked</code> (fallback <code>rowIndex</code>) → non-borrow → <code>releaseSoftwareLicenses</code> (<code>InUse -1</code> yang ditunda) → <code>logMaintenanceActivity</code> → <code>Status = 'Expired'</code> → bila ada komputer fisik set <code>Cleanup_Date</code>, bila lisensi saja kosongkan → opsional email + kuisioner.</p>
+
+      <h3 id="s6-11">6.11 Retensi data &amp; <code>Cleanup_Date</code> (Grace Period)</h3>
+      <ul>
+        <li><code>Cleanup_Date</code> diset saat revoke / complete-cleanup = <code>Expiration_Date + Grace_Period</code> (default 60 hari), <b>hanya</b> bila ada komputer fisik.</li>
+        <li>Trigger harian <code>checkDelayedCleanupTasks</code> (07:00):
+          <ul>
+            <li><code>diffDays</code> ∈ {0,1} → email peringatan H-1 ke user (dedup via tag <code>[CLEANUP_WARNING_SENT]</code>).</li>
+            <li><code>diffDays &lt; 0</code> (lewat) → <code>logMaintenanceActivity</code> (inject tugas ke antrean maintenance) + email <code>ADMIN_EMAIL</code> + <b>kosongkan <code>Cleanup_Date</code></b> (stop flag).</li>
+          </ul>
+        </li>
+        <li><code>getPendingRequests</code> menghitung <code>cleanupTasksCount</code> (≤2 hari) untuk badge; <code>getMaintenanceList</code> menampilkan sebagai tipe <code>Cleanup</code> (DUE SOON / OVERDUE), digabung dengan tugas PC bila <code>Request_ID</code> sama.</li>
+      </ul>
+
+      <h3 id="s6-12">6.12 Maintenance komputer &amp; <code>Maintenance_Log</code></h3>
+      <ul>
+        <li><b>Masuk maintenance</b>: otomatis via <code>releaseComputer</code> (saat revoke), atau manual <code>apiSetManualMaintenance</code> (<code>Pending Repair</code> bila ada issue).</li>
+        <li><code>getMaintenanceList</code> menyusun daftar terpadu: PC (<code>In Maintenance</code>/<code>Pending Repair</code>), lisensi Revoked (vendor ≠ CSI/PTV), tugas Cleanup — dengan penggabungan berdasarkan <code>Request_ID</code> + 20 log terakhir.</li>
+        <li>Eskalasi <code>In Maintenance</code> → <code>Pending Repair</code> bila <code>Notes</code> mengandung <code>[ISSUE]</code> atau <code>[MANUAL]</code>.</li>
+        <li><b><code>completeMaintenance(computerName, extraData)</code></b>: Case A (<code>taskType === 'Cleanup'</code>) → kosongkan <code>Cleanup_Date</code>, log, email "data dihapus". Case umum → <code>Status='Available'</code>, kosongkan <code>Notes</code>, set <code>Last_Maintenance_Date</code>; simpan <code>Request_ID</code>/user <b>sebelum</b> dihapus → <code>logMaintenanceActivity</code> dgn <code>logCtx</code> (O(1)); bila <code>daysAgo &gt;= Grace_Period</code> → email "penghapusan permanen selesai" + kuisioner; kosongkan user fields; bila <code>extraData.hasLicenseCleanup</code> → panggil <code>completeLicenseCleanup</code> (atomik, berbagi <code>preloadedContext</code>).</li>
+        <li><b>Optimasi I/O</b> (RULES.md §13): <code>completeMaintenance</code> membaca <code>Response</code> &amp; <code>Komputer</code> <b>1×</b> di awal, meneruskan lewat <code>preloadedContext</code> &amp; <code>logCtx</code> → dari 6–8 scan/transaksi jadi 2.</li>
+        <li><code>logMaintenanceActivity</code> opsional memakai Gemini (<code>data.useGeminiLog === true</code>) untuk narasi log "humanis"; fallback template statis bila API gagal.</li>
+        <li><b>Maintenance mobile</b> (<code>maintenance.html</code>): <code>apiGetMaintenanceMetadata</code>, <code>apiGetUnitByAssetCode</code> (scan QR kolom A), <code>apiUpdateMobileMaintenance</code>.</li>
+      </ul>
+
+      <h3 id="s6-13">6.13 Alur Mitra (decoupled workflow + magic link)</h3>
+      <p>State machine (sheet <code>Mitra</code>, kolom <code>Status</code>) — RULES.md §10:</p>
+      <div class="scroll"><table>
+        <thead><tr><th>#</th><th>Status</th><th>Aktor</th><th>Aksi &amp; trigger</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td><code>Pending - Izin</code></td><td>Biro</td><td>submit form → email ke <code>role=biro</code>. Biro buat Surat KaDep → admin <code>apiUpdateMitraSuratKadep</code> → set <code>Pending - Invoice</code> + email ke <code>role=keuangan</code> + <code>sendMitraStatusUpdate(surat_kadep)</code> ke Mitra</td></tr>
+          <tr><td>2</td><td><code>Pending - Invoice</code></td><td>Keuangan</td><td>admin <code>apiUpdateMitraInvoice</code> → set <code>Pending - Payment</code> + email invoice + link <code>upload-bukti.html?id=&lt;Request_ID&gt;</code> ke Mitra</td></tr>
+          <tr><td>3</td><td><code>Pending - Payment</code></td><td>Mitra</td><td>buka <code>upload-bukti.html</code> (tanpa login) → <code>apiGetMitraRequestInfo</code> (validasi <code>isValidForUpload</code>) → <code>apiSubmitBuktiBayar</code> upload ke Drive → set <code>Pending - Approval</code> + email ke keuangan (tombol Lihat Bukti + magic link <code>?path=konfirmasi-bayar-valid&amp;id=</code>) + <code>sendMitraStatusUpdate(bukti_diterima)</code></td></tr>
+          <tr><td>4</td><td><code>Pending - Approval</code></td><td>Keuangan</td><td>klik magic link → <code>doGet</code> → <code>apiKonfirmasiBayarValid</code> (return HTML). Bila status ≠ <code>pending - approval</code> → halaman "sudah diproses" (one-time). Bila valid → set <code>Pending - Aktivasi</code> + email ke <code>role=admin server</code> (akun SSO internet) + email ke <code>role=admin</code> (siapkan unit)</td></tr>
+          <tr><td>5</td><td><code>Pending - Aktivasi</code> → <code>Granted</code></td><td>Admin server + Admin komputasi</td><td>admin server buat akun SSO (di luar sistem), admin komputasi siapkan unit lalu <code>approveRequest(sheetName='Mitra')</code> → <code>sendApprovalEmailToMitra</code> (kredensial AnyDesk / Activation Key + link invoice/surat)</td></tr>
+        </tbody>
+      </table></div>
+      <ul>
+        <li>Semua lookup email internal <b>wajib</b> <code>getEmailsByRole(role)</code> (RULES.md §10.1) — tidak boleh hardcode.</li>
+        <li>Billing Mitra: durasi dibulatkan ke atas per 30 hari (<code>Math.ceil</code>) untuk <b>tagihan saja</b>; <code>Expiration_Date</code> aktual = tanggal akhir yang dipilih user. Frontend menahan submit &amp; menampilkan modal konfirmasi bila durasi bukan kelipatan 30.</li>
+        <li>Berkas Mitra (<code>uploadFileToDrive</code>) di-set <b><code>ANYONE_WITH_LINK</code> view</b> <span class="pill warn">Bug B9</span>.</li>
+      </ul>
+
+      <h3 id="s6-14">6.14 Audit dokumen Gemini AI</h3>
+      <ul>
+        <li><b>Pemicu langsung</b>: <code>apiUploadFile</code> (POST) → setelah menulis URL <code>Surat Keterangan</code> di <code>Response</code> → <code>processRowWithGemini(sheet, rowIdx)</code>.</li>
+        <li><b>Pemicu terjadwal</b>: <code>auditAllPending()</code> (trigger per jam) → audit baris <code>status === 'pending - approval'</code> &amp; kolom <code>Gemini</code> kosong.</li>
+        <li><code>processRowWithGemini</code>: tulis "sedang memproses..." (sel kuning) → ambil <code>fileId</code> dari URL Drive → <code>callGemini15Flash(apiKey, blob, prompt)</code> — model <code>gemini-flash-latest</code>, <code>temperature:0</code>, retry 3× exponential backoff (2s/4s/8s) untuk 429/500/503, auto-repair JSON terpotong.</li>
+        <li>Prompt memeriksa: kesesuaian judul, masa berlaku (wajib min. bulan+tahun), fraud/anomali, TTE/tanda tangan/QR, <b>konflik akses remote</b> (frasa "Mahasiswa tidak diizinkan… remote desktop" + room = Ruang Penelitian → TIDAK VALID).</li>
+        <li><code>updateGeminiCell</code>: tulis JSON + warna (hijau=valid, merah=invalid, kuning=indeterminate) — <b>hanya mewarnai bila status masih <code>pending - approval</code></b> (proteksi race dengan keputusan admin).</li>
+        <li><code>apiCheckAuditResult(requestId)</code> → frontend polling: <code>{ processed:false }</code> selama <code>Gemini</code> kosong, <code>{ processed:true, data:&lt;json&gt; }</code> bila selesai.</li>
+      </ul>
+
+      <h3 id="s6-15">6.15 Agenda / Event-Based Enrolment</h3>
+      <ul>
+        <li><code>simpanAgenda(reg)</code>: cek <code>cekKonflikAgenda(ruangan, mulai, selesai)</code> (overlap: <code>newStart &lt; exEnd &amp;&amp; newEnd &gt; exStart</code>; "Semua Ruangan" bentrok dengan apa pun) → append <code>Agenda</code>.</li>
+        <li><code>getAgendas()</code>: hanya agenda yang belum selesai (<code>endDate &gt;= now</code> atau selesai hari ini). Menyertakan <code>kodePeserta</code>.</li>
+        <li><code>siarkanPengingatAgenda(rowIndex)</code>: kirim <code>sendBroadcastEmail</code> ke semua user <code>Response</code> berstatus <code>Granted</code> dengan <code>Computer_Room_Preference == ruangan</code> (atau ruangan = "Semua Ruangan").</li>
+      </ul>
+
+      <h3 id="s6-16">6.16 Autentikasi admin</h3>
+      <ul>
+        <li><code>processLogin(email, password)</code>: cocokkan <code>Users.Email</code> + <code>Users.Password</code> (<b>perbandingan plaintext</b>). Bila <code>Status = nonaktif</code> → tolak. Sukses → token <code>Utilities.getUuid()</code>, simpan <code>{email, nama, role, timestamp}</code> ke <code>CacheService.getScriptCache()</code> selama <code>getSessionDuration()</code> detik.</li>
+        <li><code>checkAuth(token)</code>: baca cache, refresh TTL, return <code>{ authenticated: bool, user }</code>.</li>
+        <li><code>logout(token)</code>: <code>cache.remove(token)</code>.</li>
+        <li><b>Enforcement</b>: hanya <code>apiUpdatePreferredComputer</code>, <code>apiUpdateMitraSuratKadep</code>, <code>apiUpdateMitraInvoice</code> yang memeriksa token — sisanya <b>tidak</b> <span class="pill warn">Bug B7</span>.</li>
+      </ul>
+
+      <h3 id="s6-17">6.17 Trigger terjadwal (cron harian)</h3>
+      <p><code>createDailyTriggers()</code> mendaftarkan (setelah menghapus duplikat):</p>
+      <div class="scroll"><table>
+        <thead><tr><th>Jam</th><th>Fungsi</th><th>Aksi</th></tr></thead>
+        <tbody>
+          <tr><td class="num">04:00</td><td><code>autoRevokeExpired</code></td><td>scan <code>Response</code> + <code>Mitra</code>; tiap <code>Granted</code> dengan <code>Expiration_Date &lt; hari ini</code> → <code>revokeRequest([AUTO-REVOKE])</code></td></tr>
+          <tr><td class="num">05:00</td><td><code>sendExpirationReminders</code></td><td><code>Granted</code> yang <code>diffDays</code> ∈ 0..3 → email reminder (H-3/H-2/H-1/H-0) + link renewal; dedup tag di <code>Admin_Notes</code></td></tr>
+          <tr><td class="num">06:00</td><td><code>autoCheckSoftwareLicenses</code></td><td><code>getExpiringLicenses(LICENSE_REMINDER_DAYS)</code>; kirim alert <b>hanya</b> bila <code>daysLeft === N</code> (hindari spam)</td></tr>
+          <tr><td class="num">07:00</td><td><code>checkDelayedCleanupTasks</code></td><td>peringatan H-1 retensi ke user + inject tugas maintenance + email admin saat lewat</td></tr>
+        </tbody>
+      </table></div>
+      <p><code>setupHourlyGeminiTrigger()</code> (didaftarkan terpisah) → <code>auditAllPending</code> tiap 1 jam.</p>
+      <div class="note"><code>createDailyTriggers</code> menghapus juga handler <code>checkInactivityRevocation</code> yang <b>tidak pernah didefinisikan</b> (sisa refactor).</div>
+    </section>
+
+    <!-- ======================= 7 ======================= -->
+    <section id="s7">
+      <h2><span class="secno">07</span> Referensi API</h2>
+      <p><b>Base URL</b> = <code>CONFIG.API_URL</code> (<code>https://script.google.com/macros/s/&lt;DEPLOY_ID&gt;/exec</code>).</p>
+      <ul>
+        <li><b>GET (frontend eksternal)</b>: <code>GET {BASE}?path=&lt;route&gt;&amp;&lt;param&gt;=&lt;value&gt;...&amp;_t=&lt;ts&gt;</code></li>
+        <li><b>POST</b>: <code>POST {BASE}</code> body JSON <code>{ "path": "&lt;route&gt;", ...params }</code> (dipakai <code>upload-file</code> &amp; fallback)</li>
+        <li><b>JSONP</b>: tambahkan <code>&amp;callback=fnName</code> → response <code>fnName({...})</code></li>
+      </ul>
+      <div class="note"><b>Auth</b>: kolom bertanda <span class="pill warn">no-auth</span> = seharusnya perlu <code>token</code> tapi <b>tidak dicek</b> oleh backend (lihat §8 · B7).</div>
+
+      <h3 id="s7-1">7.1 Publik / Mahasiswa</h3>
+      <div class="scroll"><table>
+        <thead><tr><th>path</th><th>Method</th><th>Params</th><th>Response</th></tr></thead>
+        <tbody>
+          <tr><td><code>initial-data</code></td><td>GET</td><td><code>renewal_id?</code></td><td><code>{success, data:{ renewalData, hasActiveQueue, historicalNims[], historicalTopics{}, historicalComputerMap{}, agendas[], softwareList[], prodiList[], universitasList[], dosenListDetailed[], aksesList[], softwareRules{}, logo, qr, logoUrl, qrUrl }}</code></td></tr>
+          <tr><td><code>branding</code></td><td>GET</td><td>—</td><td><code>{success, data:{ logo, qr, logoUrl, qrUrl }}</code></td></tr>
+          <tr><td><code>check-restrictions</code></td><td>GET/POST</td><td><code>software</code> (CSV)</td><td><code>{success, data:{ requiresLab, requiresNetwork, needsBorrowKey, allowedRooms[], success }}</code></td></tr>
+          <tr><td><code>computers-available</code></td><td>GET</td><td><code>room?</code></td><td><code>{success, data:[{ name, location, softwareInstalled, isAvailable }]}</code></td></tr>
+          <tr><td><code>submit-request</code></td><td>GET/POST</td><td>seluruh field form (lihat bawah)</td><td><code>{success, data:{ requestId, rowIndex, sheetName, needsComputer, requestType }}</code></td></tr>
+          <tr><td><code>verify-submission</code></td><td>GET</td><td><code>nim?</code>, <code>email?</code>, <code>submissionStartTime</code> (ISO)</td><td><code>{success, found:bool, requestId?}</code> (selalu <code>success:true</code>, non-blocking)</td></tr>
+          <tr><td><code>upload-file</code></td><td>POST</td><td><code>rowIndex</code>, <code>sheetName</code>, <code>requestId</code>, <code>targetCol</code>, <code>fileData</code> (base64), <code>mimeType</code>, <code>fileName</code></td><td><code>{success, data:{ fileUrl }}</code> (via no-cors → opaque)</td></tr>
+          <tr><td><code>submit-quisioner</code></td><td>GET/POST</td><td><code>requestId?</code>, <code>komputer</code>, <code>fasilitas</code>, <code>kebersihan</code>, <code>administrasi</code>, <code>software</code>, <code>web_portal</code>, <code>saran</code></td><td><code>{success, message}</code></td></tr>
+          <tr><td><code>admin-check-audit</code></td><td>GET</td><td><code>requestId</code></td><td><code>{success, processed:bool, data?:&lt;gemini json&gt;, raw?, error?}</code></td></tr>
+        </tbody>
+      </table></div>
+      <p><b>Field <code>submit-request</code></b> (dari <code>collectFormData</code>): <code>keperluanPenggunaan</code>, <code>emailAddress</code>, <code>nama</code>, <code>phone</code> (jadi <code>https://wa.me/+62...</code>), <code>nim</code>, <code>emailUGM</code>, <code>prodi</code>, <code>dosenPembimbing</code>, <code>universitas</code>, <code>topikJudul</code>, <code>software</code> (CSV), <code>needsComputer</code> (bool), <code>computerRoomPreference</code>, <code>preferredComputer</code>, <code>mulaiPemakaian</code>, <code>akhirPemakaian</code>, <code>catatan</code>, <code>uploadMethod</code> (<code>upload</code>/<code>link</code>), <code>linkSurat</code>, <code>requestType</code>, <code>computerUserName</code>, <code>computerHostname</code>, <code>isRenewal</code>, <code>previousRequestId</code>, <code>progres</code>, <code>target</code>, <code>kendala</code>, + Mitra: <code>asalInstitusi</code>, <code>nikNpwp</code>, <code>alamatInstitusi</code>, <code>jangkaWaktu</code>, <code>identitasMethod</code>, <code>linkIdentitas</code>, <code>mitraDisclaimer</code>, + <code>status</code> (<code>'Antrean'</code>/<code>null</code>).</p>
+
+      <h3 id="s7-2">7.2 Admin — Dashboard &amp; permohonan</h3>
+      <div class="scroll"><table>
+        <thead><tr><th>path</th><th>Method</th><th>Params</th><th>Response</th></tr></thead>
+        <tbody>
+          <tr><td><code>admin-login</code></td><td>GET/POST</td><td><code>email</code>, <code>password</code></td><td><code>{success, data:{ success, token, user:{email,nama,role,timestamp} }}</code></td></tr>
+          <tr><td><code>admin-check-auth</code></td><td>GET/POST</td><td><code>token</code></td><td><code>{success, data:{ authenticated, user?, message? }}</code></td></tr>
+          <tr><td><code>admin-logout</code></td><td>GET/POST</td><td><code>token</code></td><td><code>{success, data:{success:true}}</code></td></tr>
+          <tr><td><code>admin-requests</code> <span class="pill warn">no-auth</span></td><td>GET/POST</td><td>—</td><td><code>{success, data:[&lt;pending rows&gt;], activeUsers:[...], stats:{ pending, antrean, activeUsers, toRevoke, labUsed, labMaintenance, swExpiring, licenseMaintenance, labTotal, grandTotalRows }, swMap:{}, config:{durationRegular, seatExpiration}}</code></td></tr>
+          <tr><td><code>admin-approve</code> <span class="pill warn">no-auth</span></td><td>GET/POST</td><td><code>requestId</code>, <code>adminNotes</code>, <code>activationKey</code>, <code>anydeskPassword</code>, <code>newComputerName?</code>, <code>customExpirationDate?</code>, <code>customSeatExpirationDate?</code>, <code>rowIndex?</code>, <code>sheetName?</code></td><td><code>{success, message:"OK_V3"}</code></td></tr>
+          <tr><td><code>admin-reject</code> <span class="pill warn">no-auth</span></td><td>GET/POST</td><td><code>requestId</code>, <code>adminNotes</code>|<code>reason</code>, <code>sheetName?</code></td><td><code>{success:true}</code></td></tr>
+          <tr><td><code>admin-revoke</code> <span class="pill warn">no-auth</span></td><td>GET/POST</td><td><code>requestId</code>, <code>adminNotes</code>, <code>rowIndex?</code>, <code>sheetName?</code></td><td><code>{success, message}</code></td></tr>
+          <tr><td><code>admin-license-cleanup</code> <span class="pill warn">no-auth</span></td><td>GET/POST</td><td><code>requestId</code>, <code>rowIndex?</code>, <code>checkAnydesk?</code></td><td><code>{success, message, dLogs[]}</code></td></tr>
+          <tr><td><code>admin-update-preferred-computer</code></td><td>GET</td><td><code>token</code>, <code>requestId</code>, <code>newComputer</code>, <code>sheetName?</code></td><td><code>{success}</code> — auth dicek tapi <b>bug</b> (B7b)</td></tr>
+          <tr><td><code>admin-expired-usage</code> <span class="pill warn">no-auth</span></td><td>GET/POST</td><td>—</td><td><code>{success, data:[{ nama, email, software, requestId, alertType, expirationDate, seatExpirationDate, room, computer, sheetName, ... }]}</code></td></tr>
+          <tr><td><code>admin-dashboard-debug</code> <span class="pill warn">no-auth</span></td><td>POST</td><td>—</td><td><code>{success, headers, rowCount, sampleRows[], komputerInfo}</code> — <b>membocorkan PII</b></td></tr>
+          <tr><td><code>admin-get-computer-details</code> <span class="pill warn">no-auth</span></td><td>GET/POST</td><td><code>computerName</code></td><td><code>{success, data:{ name, location, anydeskId, anydeskPassword, ipAddress, requestId, debugTrace }}</code></td></tr>
+          <tr><td><code>admin-generate-anydesk-password</code> <span class="pill warn">no-auth</span></td><td>GET/POST</td><td><code>computerName</code>, <code>dateStr</code></td><td><code>{success, data:"&lt;base64&gt;"}</code></td></tr>
+          <tr><td><code>admin-active-software-users</code> <span class="pill warn">no-auth</span></td><td>GET/POST</td><td><code>softwareName</code></td><td><code>{success, allowlist:"allow=user@host\n..."}</code></td></tr>
+          <tr><td><code>admin-all-computers</code> <span class="pill warn">no-auth</span></td><td>GET</td><td>—</td><td><code>{success, data:[{name, status}]}</code></td></tr>
+          <tr><td><code>admin-expiring-licenses</code> <span class="pill warn">no-auth</span></td><td>GET</td><td>—</td><td><code>{success, data:[{name, vendor, expiry, daysLeft}]}</code></td></tr>
+        </tbody>
+      </table></div>
+
+      <h3 id="s7-3">7.3 Admin — Maintenance</h3>
+      <div class="scroll"><table>
+        <thead><tr><th>path</th><th>Method</th><th>Params</th><th>Response</th></tr></thead>
+        <tbody>
+          <tr><td><code>admin-maintenance-list</code> <span class="pill warn">no-auth</span></td><td>GET/POST</td><td>—</td><td><code>{success, data:[&lt;PC/License/Cleanup tasks&gt;], logs:[&lt;20 terakhir&gt;]}</code></td></tr>
+          <tr><td><code>admin-maintenance-complete</code> <span class="pill warn">no-auth</span></td><td>GET/POST</td><td><code>computerName</code>, <code>mType?</code>, <code>taskType?</code>, <code>requestId?</code>, <code>hasLicenseCleanup?</code>, <code>checkStorage?</code>, <code>checkJunk?</code>, <code>checkAnydesk?</code>, <code>storage?</code>, <code>issues?</code>, <code>resolution?</code>, <code>useGeminiLog?</code></td><td><code>{success, message, dLogs[]}</code></td></tr>
+          <tr><td><code>admin-maintenance-update</code> <span class="pill warn">no-auth</span></td><td>GET</td><td><code>computerName</code>, <code>status?</code>, <code>issues?</code>, <code>resolution?</code>, <code>mType?</code></td><td><code>{success, message}</code></td></tr>
+          <tr><td><code>admin-maintenance-manual</code> <span class="pill warn">no-auth</span></td><td>GET</td><td><code>computerName</code>, <code>issue?</code></td><td><code>{success, message}</code></td></tr>
+          <tr><td><code>admin-maintenance-meta</code> <span class="pill warn">no-auth</span></td><td>GET</td><td>—</td><td><code>{success, vendors[], software:[{name,vendor}], locations[], hostnames[]}</code></td></tr>
+          <tr><td><code>admin-unit-by-asset</code> <span class="pill warn">no-auth</span></td><td>GET</td><td><code>assetCode</code></td><td><code>{success, found:bool, data:{ hostname, location, software, assetCode, anydeskId, anydeskPassword }}</code></td></tr>
+          <tr><td><code>admin-mobile-maint-log</code> <span class="pill warn">no-auth</span></td><td>GET</td><td><code>hostname</code>, <code>assetCode?</code>, <code>location?</code>, <code>newSoftware?</code>, <code>tasks?</code></td><td><code>{success, message}</code></td></tr>
+        </tbody>
+      </table></div>
+
+      <h3 id="s7-4">7.4 Admin — Laporan &amp; Agenda</h3>
+      <div class="scroll"><table>
+        <thead><tr><th>path</th><th>Method</th><th>Params</th><th>Response</th></tr></thead>
+        <tbody>
+          <tr><td><code>admin-reporting-filters</code></td><td>GET/POST</td><td>—</td><td><code>{success, prodiList[], softwareList[], vendorList[], yearList[]}</code></td></tr>
+          <tr><td><code>admin-statistics</code></td><td>GET/POST</td><td><code>prodi?</code>, <code>software?</code>, <code>vendor?</code>, <code>year?</code>, <code>semester?</code> (<code>"Semua"</code> = tanpa filter)</td><td><code>{success, totalRequests, data:[{software,count}], prodiBreakdown:[{prodi,count}], topSoftware, topProdi, topVendor}</code></td></tr>
+          <tr><td><code>admin-agendas</code></td><td>GET/POST</td><td>—</td><td><code>{success, data:[{ rowIndex, ruangan, kegiatan, mulai, selesai, mulaiRaw, selesaiRaw, deskripsi, kodePeserta }]}</code></td></tr>
+          <tr><td><code>admin-save-agenda</code> <span class="pill warn">no-auth</span></td><td>GET/POST</td><td><code>ruangan</code>, <code>kegiatan</code>, <code>mulai</code>, <code>selesai</code>, <code>deskripsi?</code>, <code>kodePeserta?</code></td><td><code>{success}</code> atau <code>{success:false, message:"Bentrok..."}</code></td></tr>
+          <tr><td><code>admin-delete-agenda</code> <span class="pill warn">no-auth</span></td><td>GET/POST</td><td><code>rowIndex</code></td><td><code>{success}</code></td></tr>
+          <tr><td><code>admin-broadcast-agenda</code> <span class="pill warn">no-auth</span></td><td>GET/POST</td><td><code>rowIndex</code></td><td><code>{success, count}</code></td></tr>
+          <tr><td><code>admin-normalize-dates</code> <span class="pill warn">no-auth</span></td><td>GET/POST</td><td>—</td><td><code>{success, data}</code></td></tr>
+          <tr><td><code>admin-setup-triggers</code> <span class="pill warn">no-auth</span></td><td>GET/POST</td><td>—</td><td><code>{success, message}</code></td></tr>
+        </tbody>
+      </table></div>
+
+      <h3 id="s7-5">7.5 Mitra — Publik (tanpa login, keamanan = kerahasiaan <code>Request_ID</code>)</h3>
+      <div class="scroll"><table>
+        <thead><tr><th>path</th><th>Method</th><th>Params</th><th>Response</th></tr></thead>
+        <tbody>
+          <tr><td><code>mitra-request-info</code></td><td>GET/POST</td><td><code>id</code>|<code>requestId</code></td><td><code>{success, data:{ requestId, nama, asalInstitusi, software, jangkaWaktu, invoice, status, isValidForUpload }}</code></td></tr>
+          <tr><td><code>submit-bukti-bayar</code></td><td>GET/POST</td><td><code>requestId</code>, <code>fileData</code> (base64), <code>fileName?</code>, <code>mimeType?</code></td><td><code>{success, message}</code> — hanya bila status <code>pending - payment</code></td></tr>
+          <tr><td><code>konfirmasi-bayar-valid</code></td><td>GET</td><td><code>id</code>|<code>requestId</code></td><td><b>HTML page</b> (bukan JSON). One-time; hanya efektif saat status <code>pending - approval</code></td></tr>
+        </tbody>
+      </table></div>
+
+      <h3 id="s7-6">7.6 Mitra — Admin</h3>
+      <div class="scroll"><table>
+        <thead><tr><th>path</th><th>Method</th><th>Params</th><th>Response</th></tr></thead>
+        <tbody>
+          <tr><td><code>admin-update-mitra-surat</code></td><td>GET/POST</td><td><code>token</code>, <code>requestId</code>, <code>suratLink?</code> | (<code>fileData</code>,<code>fileName?</code>,<code>mimeType?</code>)</td><td><code>{success, message}</code> — <b>auth dicek</b> (<code>authResult.authenticated</code>)</td></tr>
+          <tr><td><code>admin-update-mitra-invoice</code></td><td>GET/POST</td><td><code>token</code>, <code>requestId</code>, <code>invoiceLink?</code> | (<code>fileData</code>,...)</td><td><code>{success, message}</code> — <b>auth dicek</b></td></tr>
+        </tbody>
+      </table></div>
+
+      <h3 id="s7-7">7.7 device-inventory (GAS terpisah — tidak dipakai)</h3>
+      <p><code>InventoryAPI.gs</code>, spreadsheet <code>1EPMkVk4feQXMDDZEcl3cnIg9HsoJQS7241xrW8wVRgc</code>:</p>
+      <div class="scroll"><table>
+        <thead><tr><th>path</th><th>Method</th><th>Fungsi</th></tr></thead>
+        <tbody>
+          <tr><td><i>(root)</i></td><td>GET</td><td>dump seluruh sheet <code>Devices</code></td></tr>
+          <tr><td><code>record-activity</code></td><td>POST</td><td><code>syncInventory</code> — heartbeat device + sinkron daftar software + return <code>pendingCommand</code></td></tr>
+          <tr><td><code>command-feedback</code></td><td>POST</td><td>tulis <code>last_command_result</code></td></tr>
+          <tr><td><code>update-command</code></td><td>POST</td><td>set <code>pending_command</code> untuk 1..n <code>uuid</code></td></tr>
+          <tr><td><code>record-debug</code></td><td>POST</td><td>tulis ke <code>DebugLog</code></td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <!-- ======================= 8 ======================= -->
+    <section id="s8">
+      <h2><span class="secno">08</span> Potensi Bug &amp; Temuan</h2>
+      <p>Diurutkan dari dampak tertinggi.</p>
+      <div class="legend">
+        <span><i class="c1"></i> Kritis — keamanan / data</span>
+        <span><i class="c2"></i> Signifikan — perilaku salah</span>
+        <span><i class="c3"></i> Minor — kosmetik / edge case</span>
+      </div>
+
+      <div class="bugs">
+
+        <article class="bug crit" id="b7">
+          <header><span class="bug-id">B7</span><span class="sev-chip">Kritis</span><h3>Endpoint admin tidak memverifikasi autentikasi</h3></header>
+          <p><code>doGet</code>/<code>doPost</code> tidak punya gerbang auth global. Hampir semua wrapper admin (<code>apiApproveRequest</code>, <code>apiRejectRequest</code>, <code>apiRevokeRequest</code>, <code>apiGetAdminRequests</code>, <code>apiCompleteMaintenance</code>, <code>apiGetExpiredUsage</code>, <code>apiGetStatisticsData</code>, <code>apiSetManualMaintenance</code>, <code>apiSimpanAgenda</code>, <code>apiSiarkanPengingatAgenda</code>, <code>apiCreateDailyTriggers</code>, <code>apiNormalizeSheetDates</code>, …) <b>tidak menerima/memeriksa <code>token</code></b>.</p>
+          <p>Web App di-deploy <code>access: ANYONE_ANONYMOUS</code> dan <code>API_URL</code> publik di <code>frontend/js/config.js</code>. <b>Konsekuensi</b>: siapa pun yang tahu URL bisa menyetujui/menolak/mencabut permohonan, menjalankan broadcast email, menyetel trigger, dan <b>membaca seluruh PII pemohon</b> (nama, NIM, email, no. HP, dokumen). <code>apiGetDashboardDebugInfo</code> bahkan mengembalikan contoh baris mentah tanpa auth.</p>
+          <p class="fix"><b>Saran</b>: tambahkan pemeriksaan <code>checkAuth(params.token).authenticated</code> di setiap wrapper admin, atau satu helper <code>requireAuth(params)</code> di awal <code>doGet</code>/<code>doPost</code> untuk route <code>admin-*</code>.</p>
+        </article>
+
+        <article class="bug crit" id="b8">
+          <header><span class="bug-id">B8</span><span class="sev-chip">Kritis</span><h3>Password admin disimpan &amp; dibandingkan sebagai plaintext</h3></header>
+          <p><code>processLogin</code>: <code>if (rowEmail === email &amp;&amp; rowPass === password)</code>. Kolom <code>Users.Password</code> berisi teks polos. <code>frontend/README.md</code> menyebut hashing SHA-256 tapi kode tidak mengimplementasikannya. Siapa pun dengan akses baca spreadsheet (atau lewat B7) mendapat semua kredensial.</p>
+          <p class="fix"><b>Saran</b>: simpan hash (mis. <code>Utilities.computeDigest(SHA_256, password + salt)</code>), bandingkan hash.</p>
+        </article>
+
+        <article class="bug high" id="b7b">
+          <header><span class="bug-id">B7b</span><span class="sev-chip">Signifikan</span><h3><code>apiUpdatePreferredComputer</code>: cek auth selalu lolos</h3></header>
+          <div class="scroll"><pre>if (!checkAuth(params.token)) return { success:false, message:'Unauthorized' };</pre></div>
+          <p><code>checkAuth</code> mengembalikan <b>object</b> (<code>{authenticated:false}</code>) yang selalu truthy → <code>!object</code> selalu <code>false</code> → cabang Unauthorized tak pernah tercapai. Harus <code>if (!checkAuth(params.token).authenticated)</code>. (Bandingkan <code>apiUpdateMitraSuratKadep</code> yang benar.)</p>
+        </article>
+
+        <article class="bug high" id="b1">
+          <header><span class="bug-id">B1</span><span class="sev-chip">Signifikan</span><h3>Permohonan Mitra baru mendapat status <code>Pending - Approval</code>, bukan <code>Pending - Izin</code></h3></header>
+          <p><code>submitTextData</code>: <code>rawStatus = (reg.requestType === 'Mitra') ? 'Pending - Izin' : 'Pending - Approval'</code>. Frontend mengirim <code>keperluanPenggunaan: 'Mitra'</code> — bukan <code>requestType: 'Mitra'</code> (<code>requestType</code> diambil dari hidden field <code>#requestType</code> berisi tipe lisensi hasil <code>autoSetTipeAkses</code>). Jadi kondisi tak pernah <code>true</code> untuk Mitra.</p>
+          <p><b>Dampak</b>: baris Mitra masuk dengan <code>Status = Pending - Approval</code> (padahal itu tahap keuangan konfirmasi bukti bayar). Email ke <code>role=biro</code> tetap terkirim, dan <code>apiUpdateMitraSuratKadep</code> tidak memeriksa status awal sehingga alur <i>bisa</i> tetap berjalan — tetapi status di sheet menyesatkan dan filter/laporan yang mengandalkan tahap <code>Pending - Izin</code> akan meleset.</p>
+          <p class="fix"><b>Saran</b>: ganti kondisi menjadi <code>reg.keperluanPenggunaan === 'Mitra'</code>.</p>
+        </article>
+
+        <article class="bug high" id="b2">
+          <header><span class="bug-id">B2</span><span class="sev-chip">Signifikan</span><h3>Konter <code>InUse</code> tidak bertambah saat approve renewal → drift kuota</h3></header>
+          <p><code>approveRequest</code>: <code>if (softwareUsed &amp;&amp; !isRenewal) claimSoftwareLicenses(...)</code>. Submit renewal juga men-skip <code>checkLicenseQuotas</code>. Namun saat renewal <b>akhirnya</b> di-revoke, <code>revokeRequest</code>/<code>completeLicenseCleanup</code> tetap memanggil <code>releaseSoftwareLicenses</code> (<code>InUse -1</code>).</p>
+          <p><b>Dampak</b>:</p>
+          <ul>
+            <li>Lisensi yang dipakai user perpanjangan tidak terhitung di <code>InUse</code> → <code>Quota</code> check meng-<i>under-count</i> pemakaian nyata (kuota bisa "kelihatan" tersedia padahal penuh).</li>
+            <li>Saat revoke, <code>InUse</code> bisa dikurangi untuk klaim yang tak pernah terjadi (dijaga <code>if (currentInUse &gt; 0)</code> sehingga tidak negatif, tapi bisa mengurangi jatah user lain).</li>
+          </ul>
+          <p class="fix"><b>Saran</b>: pada renewal, tetap panggil <code>claimSoftwareLicenses</code> untuk baris baru <b>dan</b> <code>releaseSoftwareLicenses</code> untuk baris lama (net 0), atau jangan pernah release saat status lama = <code>Renewed</code>.</p>
+        </article>
+
+        <article class="bug high" id="b3">
+          <header><span class="bug-id">B3</span><span class="sev-chip">Signifikan</span><h3><code>parseDateSheet</code> mendahulukan <code>new Date(str)</code> → tanggal numerik ambigu dibaca sebagai MM/DD/YYYY</h3></header>
+          <div class="scroll"><pre>let d = new Date(str);
+if (!isNaN(d.getTime())) return d;   // menang lebih dulu</pre></div>
+          <p>Untuk string seperti <code>"03/04/2026"</code> V8 <code>new Date</code> menginterpretasikan <b>bulan/hari</b> (US) → 4 Maret, padahal parser manual di bawahnya dirancang default <b>DMY</b> (3 April) untuk konteks Indonesia. String <code>"13/04/2026"</code> lolos ke manual (bulan 13 invalid), tapi <code>"01"–"12"</code> di posisi pertama akan salah tafsir secara diam-diam.</p>
+          <p><b>Dampak</b>: <code>Mulai/Akhir Pemakaian</code>, <code>Expiration_Date</code>, dll. yang pernah tersimpan/ditulis sebagai string DMY numerik bisa bergeser. RULES.md §3 memitigasi dengan menyuruh simpan <code>Date</code> object, tapi input manual di sheet tetap rawan.</p>
+          <p class="fix"><b>Saran</b>: deteksi pola <code>DD/MM/YYYY</code> secara eksplisit <b>sebelum</b> <code>new Date(str)</code>, atau paksa parsing manual untuk string ber-<code>/</code>.</p>
+        </article>
+
+        <article class="bug high" id="b9">
+          <header><span class="bug-id">B9</span><span class="sev-chip">Signifikan</span><h3>Dokumen identitas &amp; bukti bayar Mitra dipublikasikan <code>ANYONE_WITH_LINK</code></h3></header>
+          <p><code>uploadFileToDrive</code>: <code>file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW)</code>. Berlaku untuk <b>KTP/NPWP</b> (<code>Identitas KTP / NPWP</code>), <b>bukti pembayaran</b>, surat KaDep, invoice. URL Drive tersimpan di sheet dan dikirim via email. Siapa pun dengan link melihat data pribadi.</p>
+          <p class="fix"><b>Saran</b>: gunakan sharing default (domain/terbatas) atau <code>DriveApp.Access.PRIVATE</code> + berikan akses per-email penerima, atau simpan di folder yang di-share ke grup admin saja.</p>
+        </article>
+
+        <article class="bug high" id="b10">
+          <header><span class="bug-id">B10</span><span class="sev-chip">Signifikan</span><h3>Magic link Mitra hanya "diamankan" oleh <code>Request_ID</code> yang mudah ditebak</h3></header>
+          <p><code>generateRequestId()</code> = <code>REQ-YYYYMMDD-&lt;1000..9999&gt;</code> (<code>Math.random</code>). Hanya 9000 kemungkinan/hari, tanpa cek keunikan.</p>
+          <ul>
+            <li><code>konfirmasi-bayar-valid</code>, <code>mitra-request-info</code>, <code>submit-bukti-bayar</code> semuanya publik dan hanya butuh <code>Request_ID</code>.</li>
+            <li>Penyerang bisa brute-force untuk: melihat data permohonan Mitra, meng-<i>confirm</i> pembayaran (memicu email ke admin server &amp; memindah status ke <code>Pending - Aktivasi</code>), atau meng-upload berkas sampah.</li>
+            <li><b>Tabrakan ID</b> bisa terjadi: dua permohonan di hari sama dengan angka acak sama → <code>uploadFileAndUpdateRow</code>/<code>getRenewalData</code>/approve menyasar baris salah.</li>
+          </ul>
+          <p class="fix"><b>Saran</b>: tambahkan token acak panjang (<code>Utilities.getUuid()</code>) sebagai kolom terpisah dan wajibkan di URL magic link; jadikan <code>generateRequestId</code> benar-benar unik.</p>
+        </article>
+
+        <article class="bug min" id="b4">
+          <header><span class="bug-id">B4</span><span class="sev-chip">Minor</span><h3><code>sendExpirationReminders</code> H-0 praktis tumpang tindih dengan auto-revoke</h3></header>
+          <p><code>autoRevokeExpired</code> (04:00) mengubah status <code>Granted</code>→<code>Revoked/Expired</code> untuk yang <code>Expiration_Date &lt; hari ini</code>. <code>sendExpirationReminders</code> (05:00) hanya memproses <code>status === 'granted'</code>. Reminder H-0 dan auto-revoke H+1 bekerja pada ambang yang berdekatan (<code>&lt;</code> vs <code>&lt;=</code>) dan berpotensi membingungkan user. Perlu verifikasi apakah tag <code>[REMINDER_SENT_H0]</code> pernah terpakai.</p>
+          <p class="fix"><b>Saran</b>: selaraskan ambang dan urutan; pertimbangkan kirim H-0 sebelum revoke.</p>
+        </article>
+
+        <article class="bug min" id="b5">
+          <header><span class="bug-id">B5</span><span class="sev-chip">Minor</span><h3><code>getPendingRequests</code>: variabel &amp; key ganda</h3></header>
+          <ul>
+            <li><code>const nimMap = {}</code> dideklarasikan 2× (scope luar ~609 lalu di dalam <code>forEach</code> ~708). Yang luar jadi dead code.</li>
+            <li>Object literal hasil <code>results.push({...})</code> memuat key <code>email:</code> <b>dua kali</b> (~823 dan ~844) — nilai kedua (<code>Email Address</code>) menang, yang pertama (<code>emailUser</code>) terbuang.</li>
+          </ul>
+          <p><b>Dampak</b>: kosmetik / potensi kebingungan saat maintenance; <code>email</code> di payload pending selalu = Email Address.</p>
+        </article>
+
+        <article class="bug min" id="b6">
+          <header><span class="bug-id">B6</span><span class="sev-chip">Minor</span><h3><code>getStatisticsData</code> memakai <code>this._swVendorMap</code></h3></header>
+          <p>Dalam pemanggilan fungsi biasa di GAS V8 (non-strict), <code>this</code> = global; <code>this._swVendorMap</code> menjadi properti global yang bertahan <b>antar pemanggilan dalam eksekusi yang sama</b> namun tidak antar-eksekusi. Rapuh dan bisa menyimpan map basi bila SW-List berubah di tengah eksekusi panjang. Sebaiknya variabel lokal biasa.</p>
+        </article>
+
+        <article class="bug min" id="b11">
+          <header><span class="bug-id">B11</span><span class="sev-chip">Minor</span><h3><code>completeLicenseCleanup</code> hanya mencari status <code>revoked</code></h3></header>
+          <p>Bila <code>revokeRequest</code> men-set <code>Expired</code> langsung (vendor CSI/PTV atau Borrow), lalu admin menekan "selesaikan cleanup lisensi" dengan <code>rowIndex</code> tidak dikirim → <code>targetRow</code> = -1 → gagal ("Data permohonan tidak ditemukan"). Untuk auto-vendor cleanup tidak diperlukan, jadi dampak kecil, tapi pesan errornya menyesatkan.</p>
+        </article>
+
+        <article class="bug min" id="b12">
+          <header><span class="bug-id">B12</span><span class="sev-chip">Minor</span><h3>Potensi double-decrement <code>InUse</code> pada cleanup manual</h3></header>
+          <p><code>apiCompleteLicenseCleanup</code> meneruskan <code>data.rowIndex</code>. Bila tombol ditekan 2× cepat: run-1 set <code>Expired</code> + <code>InUse -1</code>; run-2 tidak menemukan status <code>revoked</code> <b>tapi</b> <code>rowIndex</code> valid → <code>releaseSoftwareLicenses</code> jalan lagi. Jalur via <code>completeMaintenance</code> aman (<code>rowIndex = -1</code>).</p>
+          <p class="fix"><b>Saran</b>: di <code>completeLicenseCleanup</code>, hanya lanjut bila baris target berstatus <code>revoked</code>; abaikan bila sudah <code>Expired</code>.</p>
+        </article>
+
+        <article class="bug min" id="b13">
+          <header><span class="bug-id">B13</span><span class="sev-chip">Minor</span><h3>Pencocokan software "fuzzy" bertentangan dengan RULES.md §1</h3></header>
+          <p><code>submitTextData</code> (<code>sel.toLowerCase().includes(k.toLowerCase())</code>), <code>isLabOnlySoftware</code>, <code>checkSoftwareRestrictions</code>, <code>sendApprovalEmail</code>, <code>getPendingRequests.needsKey</code> semuanya memakai partial/substring match nama software. RULES.md §1 tegas: "NO FUZZY MATCHING". Berpotensi salah cocok bila ada <code>Product</code> yang namanya prefiks dari produk lain (mis. <code>"Plaxis"</code> vs <code>"Plaxis 2D"</code> vs <code>"Plaxis 3D"</code> dengan Rules berbeda).</p>
+          <p class="fix"><b>Saran</b>: konsistensikan ke exact match atau dokumentasikan pengecualian ini di RULES.md.</p>
+        </article>
+
+        <article class="bug min" id="b14">
+          <header><span class="bug-id">B14</span><span class="sev-chip">Minor</span><h3><code>getSessionDuration()</code> bisa <code>NaN</code></h3></header>
+          <p><code>Number(getConfig('SESSION_DURATION')) * 60</code>. Bila key <code>SESSION_DURATION</code> kosong → <code>Number('') = 0</code> → durasi 0 detik → sesi admin langsung invalid setelah login. Bila key tidak ada → sama.</p>
+          <p class="fix"><b>Saran</b>: beri default, mis. <code>Number(getConfig('SESSION_DURATION','120'))</code>.</p>
+        </article>
+
+        <article class="bug min" id="b15">
+          <header><span class="bug-id">B15</span><span class="sev-chip">Minor</span><h3><code>apiSubmitBuktiBayar</code> / <code>apiSubmitQuisioner</code> tanpa validasi &amp; rate-limit</h3></header>
+          <p>Endpoint publik menerima <code>fileData</code> base64 sembarang (tipe/ukuran hanya dibatasi default GAS ~50MB), <code>fileName</code>/<code>mimeType</code> dikendalikan penyerang, langsung <code>createFile</code> ke Drive institusi. Bisa dipakai menyedot kuota Drive / menaruh konten berbahaya (di-share publik, lihat B9). Kuisioner bisa di-spam tak terbatas.</p>
+        </article>
+
+        <article class="bug min" id="b16">
+          <header><span class="bug-id">B16</span><span class="sev-chip">Minor</span><h3>Kode setelah <code>return</code> (unreachable) &amp; <code>autoAssignComputer</code> tak terpakai</h3></header>
+          <p><code>getComputerDetails</code> memiliki <code>Logger.log(...)</code> + <code>return null</code> setelah <code>return { error: "Computer not found", ... }</code> — mati. <code>autoAssignComputer</code> tidak dipanggil dari mana pun (approve memakai <code>Preferred_Computer</code> langsung) — kemungkinan dead code.</p>
+        </article>
+
+        <article class="bug min" id="b17">
+          <header><span class="bug-id">B17</span><span class="sev-chip">Minor</span><h3><code>parseDateSheet</code>: default DMY tanpa peringatan; tahun 2 digit hanya di-handle sebagian</h3></header>
+          <p>Cabang <code>p1.length === 4</code> (ISO) tidak menangani <code>year &lt; 100</code>. Hanya cabang DD-MM-YYYY yang melakukan <code>if (year &lt; 100) year += 2000</code>. Konsisten karena input ISO jarang 2 digit, tapi perlu dicatat.</p>
+        </article>
+
+        <article class="bug min" id="b18">
+          <header><span class="bug-id">B18</span><span class="sev-chip">Minor</span><h3><code>apiVerifySubmission</code> hanya memindai 20 baris terakhir</h3></header>
+          <p>Bila banyak submission bersamaan (mis. sesi praktikum) sebuah baris bisa terdorong keluar dari 20 baris terakhir sebelum polling verifikasi selesai → verifikasi <i>false-negative</i> → <code>fireAndForgetSubmit</code> membuat <b>duplikat</b>. Risiko rendah pada volume normal.</p>
+        </article>
+
+        <article class="bug min" id="b19">
+          <header><span class="bug-id">B19</span><span class="sev-chip">Minor</span><h3>Deteksi Mitra di <code>sendNotificationEmails</code> bergantung pada keberadaan kolom, bukan nilai</h3></header>
+          <p><code>isMitraForm = (hMap['asal institusi'] !== undefined || hMap['nik / npwp'] !== undefined)</code>. Karena email dipanggil dengan <code>headers</code> dari sheet yang benar, ini berfungsi — tetapi bila kelak kolom "Asal Institusi" ditambahkan ke sheet <code>Response</code>, semua email mahasiswa akan salah dideteksi sebagai Mitra.</p>
+        </article>
+
+        <article class="bug min" id="b20">
+          <header><span class="bug-id">B20</span><span class="sev-chip">Minor</span><h3><code>createDailyTriggers</code> mereferensikan handler yang tidak ada</h3></header>
+          <p><code>checkInactivityRevocation</code> disebut di daftar penghapusan trigger tetapi tidak didefinisikan &amp; tidak dibuat. Tidak error (hanya string), tapi menandakan fitur "auto-revoke inaktivitas" yang tercantum di roadmap belum ada.</p>
+        </article>
+
+      </div>
+
+      <h3>Catatan keamanan device-inventory (bila kelak diaktifkan)</h3>
+      <ul>
+        <li><code>gateway.js</code>: <code>https.Agent({ rejectUnauthorized: false })</code> menonaktifkan verifikasi TLS; endpoint <code>/wake</code> &amp; <code>/inventory</code> di <code>0.0.0.0:5000</code> tanpa autentikasi → siapa pun di jaringan lab bisa mengirim magic packet WOL / mem-proxy ke GAS.</li>
+        <li><code>InventoryAPI.gs</code>: <code>doGet</code> men-dump seluruh inventaris perangkat tanpa auth; <code>update-command</code> menerima perintah untuk <code>uuid</code> mana pun tanpa verifikasi → eksekusi perintah jarak jauh ke PC lab.</li>
+      </ul>
+    </section>
+
+    <!-- ======================= 9 ======================= -->
+    <section id="s9">
+      <h2><span class="secno">09</span> device-inventory (tidak diimplementasikan)</h2>
+      <p>Sistem tambahan yang <b>tidak jadi dipakai</b>. Komponen:</p>
+      <div class="scroll"><table>
+        <thead><tr><th>File</th><th>Peran</th></tr></thead>
+        <tbody>
+          <tr><td><code>InventoryAPI.gs</code></td><td>GAS + spreadsheet terpisah; menerima heartbeat device, sinkron software terinstall, antrean <code>pending_command</code>, feedback hasil perintah</td></tr>
+          <tr><td><code>gateway.js</code></td><td>Server Node/Express di PC gateway lab: <code>/wake</code> (Wake-on-LAN magic packet UDP :9) + <code>/inventory</code> (proxy heartbeat ke GAS)</td></tr>
+          <tr><td><code>dtsl-sync.ps1</code>, <code>lab-logic.ps1</code>, <code>explore-rustdesk.ps1</code></td><td>Agent PowerShell di tiap PC: kumpulkan telemetri (CPU/RAM/sesi/PID), kirim heartbeat, jalankan perintah remote, baca ID RustDesk/AnyDesk/TeamViewer</td></tr>
+          <tr><td><code>install-dtsl-sync.bat</code></td><td>Installer scheduled task agent</td></tr>
+          <tr><td><code>inventory.html</code>, <code>js/inventory.js</code>, <code>js/config.js</code></td><td>Dashboard GUI: kontrol PC remote, WOL, monitoring beban, auto-revoke/watchdog profil Windows</td></tr>
+        </tbody>
+      </table></div>
+      <p>Tujuan awal (lihat <code>system_features_summary.md</code> "Future Implementations"): dashboard remote tunggal, WOL, telemetri hardware, auto-revoke user expired + sinkron penghapusan profil Windows, validasi NIM ke SIA, kategori akses "Mitra".</p>
+      <div class="note"><b>Bila hendak diaktifkan</b>: pisahkan deployment GAS (sudah ada <code>INVENTORY_SS_ID</code> sendiri), tambahkan autentikasi pada <code>gateway.js</code> &amp; <code>InventoryAPI.gs</code>, dan aktifkan verifikasi TLS.</div>
+    </section>
+
+  </main>
+</div>
+
+<footer class="footer">
+  Dokumentasi Sistem — Layanan Komputasi DTSL FT UGM · basis kode <code>STABLE 20.0</code> · setara dengan <code>SYSTEM_DOCUMENTATION.md</code> di root repositori. Dihasilkan untuk konsumsi manusia &amp; agen otomatis.
+</footer>
+
+<script>
+(function () {
+  // ---- theme toggle ----
+  var root = document.documentElement;
+  var btn = document.getElementById('themeBtn');
+  var KEY = 'dtsl-doc-theme';
+  function apply(t) {
+    if (t === 'light' || t === 'dark') root.setAttribute('data-theme', t);
+    else root.removeAttribute('data-theme');
+  }
+  var saved = null;
+  try { saved = localStorage.getItem(KEY); } catch (e) {}
+  if (saved) apply(saved);
+  btn.addEventListener('click', function () {
+    var cur = root.getAttribute('data-theme');
+    var sysDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    var next;
+    if (!cur) next = sysDark ? 'light' : 'dark';
+    else if (cur === 'dark') next = 'light';
+    else next = 'dark';
+    apply(next);
+    try { localStorage.setItem(KEY, next); } catch (e) {}
+  });
+
+  // ---- scroll spy ----
+  var links = Array.prototype.slice.call(document.querySelectorAll('.sidenav a[href^="#"]'));
+  var map = {};
+  links.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
+  var targets = Object.keys(map).map(function (id) { return document.getElementById(id); }).filter(Boolean);
+  var current = null;
+  function setActive(id) {
+    if (current === id) return;
+    current = id;
+    links.forEach(function (a) { a.classList.remove('active'); });
+    if (map[id]) map[id].classList.add('active');
+  }
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      var visible = entries.filter(function (e) { return e.isIntersecting; })
+        .sort(function (a, b) { return a.boundingClientRect.top - b.boundingClientRect.top; });
+      if (visible.length) setActive(visible[0].target.id);
+    }, { rootMargin: '-15% 0px -70% 0px', threshold: 0 });
+    targets.forEach(function (t) { io.observe(t); });
+  }
+})();
+</script>
